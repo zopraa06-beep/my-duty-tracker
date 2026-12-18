@@ -1,0 +1,3492 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ShiftMate — Multi-Account Attendance, Overtime &amp; Payroll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root,
+    [data-theme="light"] {
+      --bg-canvas: #F3F6FA;
+      --surface: #FFFFFF;
+      --card-bg: #FFFFFF;
+      --surface-elevated: #F8FAFC;
+      --surface-hover: #F1F5F9;
+      --border: #E5EBF2;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #18212F;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent-dark: #18212F;
+      --accent-dark-text: #FFFFFF;
+      --nav-active-bg: #EBF0F7;
+
+      --donut-track: #EEF2F6;
+      --bar-track: #EEF2F6;
+      --cycle-pill-bg: #EEF2F6;
+      --cycle-pill-text: #334155;
+
+      /* Semantic Shift Colors */
+      --shift-a: #1B7356;
+      --shift-a-grad: linear-gradient(135deg, #155E46 0%, #1F8060 100%);
+      --shift-a-soft: #E6F4EF;
+      --shift-b: #C2592B;
+      --shift-b-grad: linear-gradient(135deg, #A64A22 0%, #CE6436 100%);
+      --shift-b-soft: #FBEFE9;
+      --shift-c: #6D44A3;
+      --shift-c-grad: linear-gradient(135deg, #5A368A 0%, #7950B3 100%);
+      --shift-c-soft: #F2ECFA;
+
+      /* Off / Leave Chart & Semantic Pill Tokens */
+      --color-leave-chart: #94A3B8;
+      --wo-dot: #64748B; --wo-bg: #F1F5F9; --wo-text: #334155; --wo-border: #CBD5E1;
+      --pl-dot: #0D9488; --pl-bg: #E6F6F4; --pl-text: #0F766E; --pl-border: #99DFD6;
+      --sl-dot: #0284C7; --sl-bg: #E8F4FB; --sl-text: #0369A1; --sl-border: #A6D8F2;
+      --cl-dot: #D97706; --cl-bg: #FEF4E5; --cl-text: #B45309; --cl-border: #F8D49A;
+      --lwp-dot: #6B7280; --lwp-bg: #F3F4F6; --lwp-text: #374151; --lwp-border: #D1D5DB;
+      --hol-dot: #059669; --hol-bg: #E8F7F1; --hol-text: #047857; --hol-border: #A3E2C7;
+
+      /* Overtime Gold */
+      --ot-gold: #D97706;
+      --ot-gold-bright: #FBBF24;
+      --ot-warm-bg: #FFFBF0;
+      --ot-warm-border: #FDE68A;
+
+      /* Muted Danger */
+      --danger-bg: #FDF2F2;
+      --danger-text: #B45353;
+      --danger-border: #F3D1D1;
+
+      --radius-card: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0D1117;
+      --surface: #161B22;
+      --card-bg: #161B22;
+      --surface-elevated: #1C2330;
+      --surface-hover: #252E3D;
+      --border: #2C3646;
+      --border-strong: #414E62;
+
+      --text-primary: #E6EDF3;
+      --text-secondary: #A7B4C6;
+      --text-muted: #7C8B9F;
+
+      --accent-dark: #F1F5F9;
+      --accent-dark-text: #0F172A;
+      --nav-active-bg: #222B3B;
+
+      --donut-track: #262F3F;
+      --bar-track: #262F3F;
+      --cycle-pill-bg: #262F3F;
+      --cycle-pill-text: #CBD5E1;
+
+      --shift-a: #22A077;
+      --shift-a-grad: linear-gradient(135deg, #177859 0%, #24A87D 100%);
+      --shift-a-soft: rgba(27, 115, 86, 0.22);
+      --shift-b: #D96F40;
+      --shift-b-grad: linear-gradient(135deg, #B5542A 0%, #E07A4C 100%);
+      --shift-b-soft: rgba(194, 89, 43, 0.22);
+      --shift-c: #8A5EC7;
+      --shift-c-grad: linear-gradient(135deg, #6941A1 0%, #9468D1 100%);
+      --shift-c-soft: rgba(109, 68, 163, 0.24);
+
+      --color-leave-chart: #64748B;
+      --wo-dot: #94A3B8; --wo-bg: rgba(148, 163, 184, 0.14); --wo-text: #CBD5E1; --wo-border: #3B4759;
+      --pl-dot: #2DD4BF; --pl-bg: rgba(13, 148, 136, 0.18); --pl-text: #5EEAD4; --pl-border: rgba(45, 212, 191, 0.35);
+      --sl-dot: #38BDF8; --sl-bg: rgba(2, 132, 199, 0.18); --sl-text: #7DD3FC; --sl-border: rgba(56, 189, 248, 0.35);
+      --cl-dot: #FBBF24; --cl-bg: rgba(217, 119, 6, 0.18); --cl-text: #FCD34D; --cl-border: rgba(251, 191, 36, 0.35);
+      --lwp-dot: #9CA3AF; --lwp-bg: rgba(107, 114, 128, 0.18); --lwp-text: #D1D5DB; --lwp-border: rgba(156, 163, 175, 0.35);
+      --hol-dot: #34D399; --hol-bg: rgba(5, 150, 105, 0.18); --hol-text: #6EE7B7; --hol-border: rgba(52, 211, 153, 0.35);
+
+      --ot-gold: #FBBF24;
+      --ot-gold-bright: #FDE047;
+      --ot-warm-bg: rgba(245, 158, 11, 0.1);
+      --ot-warm-border: rgba(245, 158, 11, 0.35);
+
+      --danger-bg: rgba(180, 83, 83, 0.16);
+      --danger-text: #E5A3A3;
+      --danger-border: rgba(180, 83, 83, 0.3);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* App Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Desktop Sidebar (>= 1024px) */
+    .sidebar {
+      display: none;
+      width: 256px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 22px 14px;
+      flex-direction: column;
+      gap: 22px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar {
+        display: flex;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 2px 8px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--shift-a-grad);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(27, 115, 86, 0.24);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .side-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13.5px;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .side-nav-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .side-nav-btn.active {
+      background: var(--nav-active-bg);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .side-nav-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .side-footer {
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .side-footer:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Main Column */
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 1024px) {
+      .main-col {
+        padding-bottom: 28px;
+      }
+    }
+
+    /* Sticky Frosted Top Header Bar (ZERO theme/language toggles!) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(22, 27, 34, 0.88);
+    }
+
+    @media (min-width: 1024px) {
+      .topbar {
+        padding: 12px 28px;
+      }
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1.5px var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .avatar-btn:active {
+      transform: scale(0.95);
+    }
+
+    .cycle-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .cycle-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease;
+    }
+
+    .cycle-nav-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .cycle-nav-label {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 8px;
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    .icon-pill-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .icon-pill-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .desktop-only {
+      display: none !important;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-only {
+        display: inline-flex !important;
+      }
+      .mobile-only {
+        display: none !important;
+      }
+    }
+
+    /* Main Content Container */
+    .main-content {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .main-content {
+        padding: 22px 26px 36px;
+      }
+    }
+
+    .view-section {
+      display: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      animation: viewFade 0.18s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Elevated Rounded 20px Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 20px;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .cycle-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--cycle-pill-bg);
+      color: var(--cycle-pill-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Sample Banner */
+    .sample-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: var(--accent-dark-text);
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    /* Quick-Mark Today Hero Strip */
+    .quick-today-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .quick-pill:hover {
+      background: var(--surface-hover);
+    }
+
+    .quick-pill.active-A { background: var(--shift-a-grad); border-color: transparent; color: #FFFFFF; box-shadow: 0 4px 12px rgba(27, 115, 86, 0.25); }
+    .quick-pill.active-B { background: var(--shift-b-grad); border-color: transparent; color: #FFFFFF; box-shadow: 0 4px 12px rgba(194, 89, 43, 0.25); }
+    .quick-pill.active-C { background: var(--shift-c-grad); border-color: transparent; color: #FFFFFF; box-shadow: 0 4px 12px rgba(109, 68, 163, 0.25); }
+    .quick-pill.active-WO { background: var(--wo-bg); border-color: var(--wo-border); color: var(--wo-text); }
+    .quick-pill.active-OT { background: var(--ot-warm-bg); border-color: var(--ot-warm-border); color: var(--ot-gold); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Pay Cycle Calendar */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .cal-weekdays, .cal-grid {
+        gap: 7px;
+      }
+    }
+
+    .cal-cell {
+      position: relative;
+      aspect-ratio: 1 / 1.05;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .cal-cell {
+        min-height: 64px;
+        padding: 7px 6px;
+        border-radius: 14px;
+      }
+    }
+
+    .cal-cell:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-cell.today {
+      box-shadow: 0 0 0 2px var(--text-primary);
+    }
+
+    .cal-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1;
+      align-self: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .cal-date {
+        font-size: 12px;
+      }
+    }
+
+    .cal-code {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 6px;
+      margin-top: auto;
+    }
+
+    @media (min-width: 640px) {
+      .cal-code {
+        font-size: 11px;
+        padding: 3px 6px;
+      }
+    }
+
+    .cal-star {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 11px;
+      height: 11px;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .cal-star {
+        width: 13px;
+        height: 13px;
+        top: 5px;
+        right: 5px;
+      }
+    }
+
+    /* Shift Solid Gradient Tiles */
+    .cal-cell.st-A { background: var(--shift-a-grad); border-color: transparent; }
+    .cal-cell.st-B { background: var(--shift-b-grad); border-color: transparent; }
+    .cal-cell.st-C { background: var(--shift-c-grad); border-color: transparent; }
+    .cal-cell.st-A .cal-date, .cal-cell.st-B .cal-date, .cal-cell.st-C .cal-date { color: rgba(255, 255, 255, 0.92); }
+    .cal-cell.st-A .cal-code, .cal-cell.st-B .cal-code, .cal-cell.st-C .cal-code { color: #FFFFFF; background: rgba(255, 255, 255, 0.18); }
+
+    /* Off / Leave Tinted Tiles */
+    .cal-cell.st-WO { background: var(--wo-bg); border-color: var(--wo-border); }
+    .cal-cell.st-WO .cal-code { color: var(--wo-text); }
+    .cal-cell.st-PL { background: var(--pl-bg); border-color: var(--pl-border); }
+    .cal-cell.st-PL .cal-code { color: var(--pl-text); }
+    .cal-cell.st-SL { background: var(--sl-bg); border-color: var(--sl-border); }
+    .cal-cell.st-SL .cal-code { color: var(--sl-text); }
+    .cal-cell.st-CL { background: var(--cl-bg); border-color: var(--cl-border); }
+    .cal-cell.st-CL .cal-code { color: var(--cl-text); }
+    .cal-cell.st-LWP { background: var(--lwp-bg); border-color: var(--lwp-border); }
+    .cal-cell.st-LWP .cal-code { color: var(--lwp-text); }
+    .cal-cell.st-HOL { background: var(--hol-bg); border-color: var(--hol-border); }
+    .cal-cell.st-HOL .cal-code { color: var(--hol-text); }
+
+    /* Calendar Legend */
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Dashboard Bottom 2-Column Grid */
+    .dash-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    @media (min-width: 960px) {
+      .dash-bottom-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    /* Pure CSS conic-gradient Donut Chart */
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .donut-ring {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin: 0 auto;
+      background: var(--donut-track);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .donut-hole {
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-total {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .donut-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .dist-rows {
+      flex: 1;
+      min-width: 180px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dist-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .dist-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .dist-row-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .dist-row-val {
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bar-track);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Recent Remarks */
+    .remarks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .remark-item {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.14s ease;
+    }
+
+    .remark-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .remark-date {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .remark-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Status Pill Badges */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .pill-A { background: var(--shift-a); color: #FFFFFF; }
+    .pill-B { background: var(--shift-b); color: #FFFFFF; }
+    .pill-C { background: var(--shift-c); color: #FFFFFF; }
+    .pill-WO { background: var(--wo-bg); color: var(--wo-text); border: 1px solid var(--wo-border); }
+    .pill-PL { background: var(--pl-bg); color: var(--pl-text); border: 1px solid var(--pl-border); }
+    .pill-SL { background: var(--sl-bg); color: var(--sl-text); border: 1px solid var(--sl-border); }
+    .pill-CL { background: var(--cl-bg); color: var(--cl-text); border: 1px solid var(--cl-border); }
+    .pill-LWP { background: var(--lwp-bg); color: var(--lwp-text); border: 1px solid var(--lwp-border); }
+    .pill-HOL { background: var(--hol-bg); color: var(--hol-text); border: 1px solid var(--hol-border); }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 3px rgba(24, 33, 47, 0.08);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    /* Segmented Pill Controls (Settings) */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent-dark);
+      color: var(--accent-dark-text);
+    }
+
+    /* Chips */
+    .chips-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .chip.active {
+      background: var(--accent-dark);
+      color: var(--accent-dark-text);
+      border-color: var(--accent-dark);
+    }
+
+    /* Ledger List */
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ledger-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Payroll Hero */
+    .payroll-hero {
+      background: var(--accent-dark);
+      color: var(--accent-dark-text);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .payroll-hero-label {
+      font-size: 12px;
+      opacity: 0.82;
+      font-weight: 600;
+    }
+
+    .payroll-hero-val {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .formula-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .formula-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .formula-row:last-child {
+      border-bottom: none;
+      font-weight: 800;
+      padding-top: 12px;
+      font-size: 14px;
+    }
+
+    /* Insights 6-Month Bar Chart */
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 170px;
+      padding: 16px 4px 0;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 126px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .bar-stick {
+      width: 13px;
+      max-width: 42%;
+      border-radius: 5px 5px 2px 2px;
+      transition: height 0.25s ease;
+    }
+
+    .bar-month {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Avatar Color Swatches */
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      box-shadow: 0 0 0 1px var(--border);
+      transition: transform 0.12s ease;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--surface);
+      box-shadow: 0 0 0 2.5px var(--text-primary);
+      transform: scale(1.06);
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    [data-theme="dark"] .bottom-nav {
+      background: rgba(22, 27, 34, 0.94);
+    }
+
+    @media (min-width: 1024px) {
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bnav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .bnav-btn.active {
+      color: var(--text-primary);
+      background: var(--nav-active-bg);
+    }
+
+    /* Elevated Bottom Sheet Modal (Log Attendance & Account Switcher) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 22px;
+      }
+    }
+
+    .sheet-grab {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .sheet-grab {
+        display: none;
+      }
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .sheet-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .sheet-date-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--surface-hover);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .sheet-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-hover);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .sheet-body {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-micro-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Section 1: Duty Shift 3-Col Rich Cards */
+    .shift-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .shift-card-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .shift-card-btn[data-shift="A"] { border-top: 3px solid var(--shift-a); }
+    .shift-card-btn[data-shift="B"] { border-top: 3px solid var(--shift-b); }
+    .shift-card-btn[data-shift="C"] { border-top: 3px solid var(--shift-c); }
+
+    .shift-letter-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .shift-card-btn[data-shift="A"] .shift-letter-badge { background: var(--shift-a); }
+    .shift-card-btn[data-shift="B"] .shift-letter-badge { background: var(--shift-b); }
+    .shift-card-btn[data-shift="C"] .shift-letter-badge { background: var(--shift-c); }
+
+    .shift-card-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .shift-card-time {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .shift-card-btn.selected-A { background: var(--shift-a-grad); border-color: transparent; box-shadow: 0 6px 16px rgba(27, 115, 86, 0.28); }
+    .shift-card-btn.selected-B { background: var(--shift-b-grad); border-color: transparent; box-shadow: 0 6px 16px rgba(194, 89, 43, 0.28); }
+    .shift-card-btn.selected-C { background: var(--shift-c-grad); border-color: transparent; box-shadow: 0 6px 16px rgba(109, 68, 163, 0.28); }
+
+    .shift-card-btn.selected-A .shift-letter-badge,
+    .shift-card-btn.selected-B .shift-letter-badge,
+    .shift-card-btn.selected-C .shift-letter-badge {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .shift-card-btn.selected-A .shift-card-name,
+    .shift-card-btn.selected-B .shift-card-name,
+    .shift-card-btn.selected-C .shift-card-name { color: #FFFFFF; }
+
+    .shift-card-btn.selected-A .shift-card-time,
+    .shift-card-btn.selected-B .shift-card-time,
+    .shift-card-btn.selected-C .shift-card-time { color: rgba(255, 255, 255, 0.85); }
+
+    /* Section 2: Off / Leave Compact 3x2 Grid */
+    .leave-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .leave-card-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-elevated);
+      border-radius: 12px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .leave-code-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .leave-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .leave-card-btn.selected-WO { background: var(--wo-bg); border-color: var(--wo-dot); }
+    .leave-card-btn.selected-PL { background: var(--pl-bg); border-color: var(--pl-dot); }
+    .leave-card-btn.selected-SL { background: var(--sl-bg); border-color: var(--sl-dot); }
+    .leave-card-btn.selected-CL { background: var(--cl-bg); border-color: var(--cl-dot); }
+    .leave-card-btn.selected-LWP { background: var(--lwp-bg); border-color: var(--lwp-dot); }
+    .leave-card-btn.selected-HOL { background: var(--hol-bg); border-color: var(--hol-dot); }
+
+    /* Section 3: Enclosed Overtime Card */
+    .ot-enclosed-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ot-enclosed-card.has-ot {
+      background: var(--ot-warm-bg);
+      border-color: var(--ot-warm-border);
+    }
+
+    .ot-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ot-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .ot-earn-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(217, 119, 6, 0.14);
+      color: var(--ot-gold);
+    }
+
+    .ot-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ot-custom-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px 2px 8px;
+      margin-left: auto;
+    }
+
+    .ot-custom-input {
+      width: 42px;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      padding: 4px 0;
+    }
+
+    /* Section 4: Custom iOS-style Toggle Switch Cards */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .toggle-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .toggle-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .ios-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .ios-switch input:checked + .ios-slider {
+      background: var(--shift-a);
+    }
+
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(18px);
+    }
+
+    /* Section 5: Compact 2-Column Punch In / Out */
+    .punch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .micro-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Sticky Modal Footer */
+    .sheet-footer {
+      position: sticky;
+      bottom: 0;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: var(--accent-dark);
+      color: var(--accent-dark-text);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+    }
+
+    /* PIN Lock Overlay */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Print Paysheet */
+    @media print {
+      .sidebar, .topbar, .bottom-nav, .no-print, .sample-banner, .modal-backdrop, .toast, .pin-overlay {
+        display: none !important;
+      }
+      .main-col { padding-bottom: 0 !important; }
+      .main-content { max-width: 100% !important; padding: 0 !important; }
+      .view-section { display: none !important; }
+      #view-payroll { display: block !important; }
+      .card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+      body { background: #FFFFFF !important; color: #18212F !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-title">ShiftMate</div>
+          <div class="brand-sub" data-i18n="appSub">Attendance &amp; Payroll</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="desktopNav"></nav>
+
+      <div class="side-footer" id="sidebarAccountBtn" title="Switch Account">
+        <div class="avatar-btn" id="sidebarAvatar" style="width:36px;height:36px;">RV</div>
+        <div style="min-width:0;flex:1;">
+          <div id="sidebarName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Rahul Verma</div>
+          <div id="sidebarHandle" style="font-size:11px;color:var(--text-muted);">@rahul</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Clean Top Header Bar (Zero theme or language controls!) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="avatar-btn" id="headerAvatarBtn" aria-label="Switch Account" title="Switch Account">RV</button>
+          <div class="cycle-nav">
+            <button class="cycle-nav-btn" id="prevCycleBtn" aria-label="Previous Cycle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="cycle-nav-label tabular" id="cycleNavLabel">Dec 2026</span>
+            <button class="cycle-nav-btn" id="nextCycleBtn" aria-label="Next Cycle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="cycle-pill desktop-only" id="topbarAccountLabel">Rahul Verma</span>
+          <button class="btn btn-sm btn-primary desktop-only" id="headerLogTodayBtn" data-i18n="logToday">+ Log Today</button>
+          <button class="icon-pill-btn mobile-only" id="mobileSwitchBtn" aria-label="Switch Account" title="Switch Account">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="stack">
+            <div class="sample-banner hidden" id="sampleBanner">
+              <span data-i18n="sampleBannerText">Sample data loaded for demo.</span>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm btn-primary" id="clearSampleBtn" data-i18n="clearStartFresh">Clear &amp; Start Fresh</button>
+                <button class="btn btn-sm" id="dismissSampleBtn" data-i18n="dismiss">Dismiss</button>
+              </div>
+            </div>
+
+            <!-- Quick-Mark Today Strip -->
+            <div class="card">
+              <div class="quick-today-card">
+                <div>
+                  <div style="font-size:14px;font-weight:800;" data-i18n="quickMarkToday">Quick-Mark Today</div>
+                  <div id="quickTodayDate" style="font-size:12px;color:var(--text-muted);margin-top:1px;">Fri, 18 Dec 2026</div>
+                </div>
+                <div class="quick-pills" id="quickTodayPills"></div>
+              </div>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="kpi-grid" id="dashboardKpis"></div>
+
+            <!-- Pay Cycle Calendar -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="calendarTitle">Pay Cycle Calendar</h2>
+                  <p class="card-subtitle" id="calendarRangeSub">1 Dec – 31 Dec 2026</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" id="openRotationBtn" data-i18n="autoFillRotation">Auto-Fill Rotation</button>
+                  <button class="btn btn-sm btn-danger" id="clearCycleBtn" data-i18n="clearCycle">Clear Cycle</button>
+                </div>
+              </div>
+
+              <div class="cal-weekdays" id="calWeekdays"></div>
+              <div class="cal-grid" id="calGrid"></div>
+              <div class="cal-legend" id="calLegend"></div>
+            </div>
+
+            <!-- Dashboard Bottom 2-Column Grid: SINGLE Shift Distribution Card + Recent Remarks -->
+            <div class="dash-bottom-grid">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" data-i18n="shiftDistribution">Shift Distribution</h2>
+                    <p class="card-subtitle" data-i18n="shiftDistSub">Breakdown across Shifts A, B, C &amp; Off/Leave</p>
+                  </div>
+                  <span class="cycle-pill tabular" id="distCycleBadge">Dec 2026</span>
+                </div>
+                <div id="shiftDistributionBody"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" data-i18n="recentRemarks">Recent Remarks</h2>
+                    <p class="card-subtitle" data-i18n="recentRemarksSub">Latest daily notes in active cycle</p>
+                  </div>
+                </div>
+                <div class="remarks-list" id="recentRemarksList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. OVERTIME VIEW -->
+        <section id="view-overtime" class="view-section">
+          <div class="stack">
+            <div class="kpi-grid" id="otKpis"></div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="otLedgerTitle">Overtime Ledger</h2>
+                  <p class="card-subtitle" data-i18n="otLedgerSub">All overtime days logged in active cycle</p>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+                <input type="text" class="input" id="otSearchInput" data-i18n-placeholder="searchNotesPlaceholder" placeholder="Search date or remark..." />
+                <div class="chips-row" id="otFilterChips"></div>
+              </div>
+              <div class="ledger-list" id="otLedgerList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PAYROLL VIEW -->
+        <section id="view-payroll" class="view-section">
+          <div class="stack">
+            <div class="payroll-hero">
+              <div class="payroll-hero-label" data-i18n="estNetSalary">Estimated Net In-Hand Salary</div>
+              <div class="payroll-hero-val tabular" id="payrollNetHero">₹0</div>
+              <div id="payrollHeroSub" style="font-size:12px;opacity:0.85;">Dec 2026</div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="salaryBreakdown">Salary Breakdown</h2>
+                  <p class="card-subtitle" data-i18n="salaryBreakdownSub">Calculated from active cycle attendance</p>
+                </div>
+                <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" id="copyWhatsappBtn" data-i18n="copyWhatsapp">Copy WhatsApp Summary</button>
+                  <button class="btn btn-sm btn-primary" id="printPdfBtn" data-i18n="printPdf">Print / Save PDF</button>
+                </div>
+              </div>
+              <div class="formula-list" id="payrollFormula"></div>
+            </div>
+
+            <div class="card no-print">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="advanceTracker">Advance Cash Tracker</h2>
+                  <p class="card-subtitle" data-i18n="advanceTrackerSub">Deducted from net estimated salary</p>
+                </div>
+              </div>
+              <form id="advanceForm" class="form-grid cols-2" style="margin-bottom:14px;">
+                <div class="field">
+                  <label data-i18n="date">Date</label>
+                  <input type="date" class="input" id="advDateInput" required />
+                </div>
+                <div class="field">
+                  <label data-i18n="amountInr">Amount (₹)</label>
+                  <input type="number" class="input" id="advAmountInput" min="1" step="1" placeholder="1500" required />
+                </div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label data-i18n="note">Note</label>
+                  <input type="text" class="input" id="advNoteInput" placeholder="Cash advance" />
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <button type="submit" class="btn btn-primary" data-i18n="addAdvance">+ Add Advance</button>
+                </div>
+              </form>
+              <div class="ledger-list" id="advanceList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. INSIGHTS VIEW -->
+        <section id="view-insights" class="view-section">
+          <div class="stack">
+            <div class="kpi-grid" id="insightsKpis"></div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="sixMonthChart">6-Month Comparison</h2>
+                  <p class="card-subtitle" data-i18n="sixMonthChartSub">Duty days vs Overtime hours across cycles</p>
+                </div>
+                <div style="display:flex;gap:12px;font-size:11.5px;font-weight:700;color:var(--text-secondary);">
+                  <span class="legend-item"><span class="legend-dot" style="background:var(--shift-a);"></span><span data-i18n="duties">Duties</span></span>
+                  <span class="legend-item"><span class="legend-dot" style="background:var(--ot-gold);"></span><span data-i18n="otHours">OT Hours</span></span>
+                </div>
+              </div>
+              <div class="bar-chart" id="sixMonthChart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" data-i18n="categoryBreakdown">Category Breakdown</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="category">Category</th>
+                      <th data-i18n="days">Days</th>
+                      <th data-i18n="hours">Hours</th>
+                      <th data-i18n="share">Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="insightsCategoryTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" data-i18n="leaveSummary">Leave Quotas &amp; Balance</h2>
+              </div>
+              <div class="kpi-grid" id="leaveSummaryGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SETTINGS VIEW -->
+        <section id="view-settings" class="view-section">
+          <div class="stack">
+            <!-- Account & Profile -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="accountProfile">Account &amp; Profile</h2>
+                  <p class="card-subtitle" data-i18n="localDevice">Local Device</p>
+                </div>
+                <span class="status-pill pill-PL" id="settingsHandleBadge">@rahul</span>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field"><label data-i18n="fullName">Full Name</label><input type="text" class="input" id="setFullName" /></div>
+                <div class="field"><label data-i18n="employeeId">Employee ID</label><input type="text" class="input" id="setEmpId" /></div>
+                <div class="field"><label data-i18n="departmentRole">Department / Role</label><input type="text" class="input" id="setDept" /></div>
+                <div class="field"><label data-i18n="companyPlant">Company / Plant</label><input type="text" class="input" id="setCompany" /></div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label data-i18n="avatarColor">Avatar Color</label>
+                  <div class="swatch-row" id="avatarSwatchRow"></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+                <button class="btn" id="settingsSwitchAccountBtn" data-i18n="switchAccount">Switch Account</button>
+                <button class="btn" id="settingsPinBtn" data-i18n="pinPassword">PIN / Password</button>
+                <button class="btn btn-danger" id="settingsDeleteAccountBtn" data-i18n="deleteAccount">Delete Account</button>
+              </div>
+            </div>
+
+            <!-- Appearance & Language (EXCLUSIVELY here in Settings) -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="appearanceLanguage">Appearance &amp; Language</h2>
+                  <p class="card-subtitle" data-i18n="savedPerAccount">Saved separately for this account</p>
+                </div>
+              </div>
+              <div class="stack" style="gap:14px;">
+                <div class="field">
+                  <label data-i18n="themeMode">Theme Mode</label>
+                  <div class="segmented" id="themeSegmented">
+                    <button type="button" class="seg-btn" data-theme-val="light" data-i18n="light">Light</button>
+                    <button type="button" class="seg-btn" data-theme-val="dark" data-i18n="dark">Dark</button>
+                    <button type="button" class="seg-btn" data-theme-val="system" data-i18n="system">System</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label data-i18n="languageLabel">Language / भाषा</label>
+                  <div class="segmented" id="langSegmented">
+                    <button type="button" class="seg-btn" data-lang-val="en">English</button>
+                    <button type="button" class="seg-btn" data-lang-val="hi">हिन्दी</button>
+                    <button type="button" class="seg-btn" data-lang-val="hg">Hinglish</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pay Cycle & Salary Rules -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="payCycleSalary">Pay Cycle &amp; Salary</h2>
+                  <p class="card-subtitle" data-i18n="payCycleSalarySub">Customize cycle dates and payroll rates</p>
+                </div>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field"><label data-i18n="cycleStartDay">Pay Cycle Start Day (1–28)</label><input type="number" class="input" id="setCycleStart" min="1" max="28" /></div>
+                <div class="field">
+                  <label data-i18n="salaryMode">Salary Mode</label>
+                  <select class="select" id="setSalaryMode">
+                    <option value="monthly" data-i18n="monthlyFixed">Monthly Fixed</option>
+                    <option value="daily" data-i18n="perDayRate">Per-Day Rate</option>
+                  </select>
+                </div>
+                <div class="field"><label data-i18n="baseSalary">Monthly Basic / Per-Day Wage (₹)</label><input type="number" class="input" id="setBaseSalary" min="0" /></div>
+                <div class="field"><label data-i18n="otHourlyRate">OT Hourly Rate (₹/hr)</label><input type="number" class="input" id="setOtRate" min="0" /></div>
+                <div class="field"><label data-i18n="nightAllowance">Night Shift (C) Allowance (₹/shift)</label><input type="number" class="input" id="setNightAllow" min="0" /></div>
+                <div class="field"><label data-i18n="holidayMult">Holiday Multiplier</label><input type="number" class="input" id="setHolidayMult" min="1" max="4" step="0.5" /></div>
+                <div class="field"><label data-i18n="fixedDeductions">Fixed Deductions (PF/ESI ₹)</label><input type="number" class="input" id="setDeductions" min="0" /></div>
+              </div>
+            </div>
+
+            <!-- Leave Quotas -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="leaveQuotas">Leave Quotas</h2>
+                  <p class="card-subtitle" data-i18n="leaveQuotasSub">Annual or monthly leave targets</p>
+                </div>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field"><label>PL Quota</label><input type="number" class="input" id="setQuotaPL" min="0" /></div>
+                <div class="field"><label>SL Quota</label><input type="number" class="input" id="setQuotaSL" min="0" /></div>
+                <div class="field"><label>CL Quota</label><input type="number" class="input" id="setQuotaCL" min="0" /></div>
+              </div>
+            </div>
+
+            <!-- Backup & Data -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="backupTitle">Backup &amp; Data</h2>
+                  <p class="card-subtitle" data-i18n="backupSub">Export or restore your attendance records</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn" id="exportAccountJsonBtn" data-i18n="exportAccountJson">Export Account JSON</button>
+                <button class="btn" id="exportAllJsonBtn" data-i18n="exportAllJson">Export All Accounts JSON</button>
+                <button class="btn" id="exportCsvBtn" data-i18n="exportCsv">Export CSV</button>
+                <label class="btn" style="cursor:pointer;">
+                  <span data-i18n="importJson">Import JSON Restore</span>
+                  <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+                </label>
+                <button class="btn" id="loadSampleBtn" data-i18n="loadSampleData">Load Sample Data</button>
+                <button class="btn btn-danger" id="resetAccountBtn" data-i18n="resetAccount">Reset Account</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Fixed Bottom Navigation -->
+  <nav class="bottom-nav" id="mobileNav"></nav>
+
+  <!-- Modal Root -->
+  <div id="modalRoot"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastEl" class="toast hidden"></div>
+
+  <!-- PIN Lock Overlay -->
+  <div id="pinOverlay" class="pin-overlay hidden">
+    <div class="pin-card">
+      <div class="avatar-btn" id="pinAvatar" style="width:54px;height:54px;margin:0 auto 12px;font-size:18px;">RV</div>
+      <h2 id="pinAccountName" style="margin:0 0 4px;font-size:18px;font-weight:800;">Account Locked</h2>
+      <p style="margin:0 0 16px;font-size:12.5px;color:var(--text-muted);" data-i18n="enterPinPrompt">Enter 4-digit PIN to unlock</p>
+      <input type="password" inputmode="numeric" maxlength="6" class="input" id="pinUnlockInput" placeholder="••••" style="text-align:center;font-size:20px;letter-spacing:8px;margin-bottom:12px;" />
+      <div id="pinErrorMsg" style="font-size:12px;color:var(--danger-text);min-height:18px;margin-bottom:8px;"></div>
+      <button class="btn btn-primary" id="pinUnlockBtn" style="width:100%;" data-i18n="unlock">Unlock</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'shiftmate_v5_accounts';
+      const AVATAR_COLORS = ['#1B7356', '#C2592B', '#6D44A3', '#0D9488', '#475569', '#8B5A3C'];
+      const LEAVE_META = [
+        { code: 'WO', label: 'Weekly Off', dot: 'var(--wo-dot)' },
+        { code: 'PL', label: 'Paid Leave', dot: 'var(--pl-dot)' },
+        { code: 'SL', label: 'Sick Leave', dot: 'var(--sl-dot)' },
+        { code: 'CL', label: 'Casual Leave', dot: 'var(--cl-dot)' },
+        { code: 'LWP', label: 'Absent', dot: 'var(--lwp-dot)' },
+        { code: 'HOL', label: 'Holiday', dot: 'var(--hol-dot)' }
+      ];
+      const LEAVE_CODES = LEAVE_META.map(l => l.code);
+      const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      const STAR_SVG = (color, cls = 'cal-star') =>
+        `<svg class="${cls}" viewBox="0 0 24 24" fill="${color}" aria-hidden="true"><path d="M12 2.2l2.92 5.92 6.53.95-4.73 4.61 1.12 6.51L12 17.12 6.16 20.19l1.12-6.51-4.73-4.61 6.53-.95L12 2.2z"/></svg>`;
+
+      const NAV_ITEMS = [
+        { id: 'dashboard', key: 'navDashboard', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' },
+        { id: 'overtime', key: 'navOvertime', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.2l2.92 5.92 6.53.95-4.73 4.61 1.12 6.51L12 17.12 6.16 20.19l1.12-6.51-4.73-4.61 6.53-.95L12 2.2z"/></svg>' },
+        { id: 'payroll', key: 'navPayroll', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>' },
+        { id: 'insights', key: 'navInsights', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>' },
+        { id: 'settings', key: 'navSettings', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' }
+      ];
+
+      const I18N = {
+        en: {
+          appSub: 'Attendance & Payroll', logToday: '+ Log Today',
+          navDashboard: 'Dashboard', navOvertime: 'Overtime', navPayroll: 'Payroll', navInsights: 'Insights', navSettings: 'Settings',
+          sampleBannerText: 'Sample data loaded for demo.', clearStartFresh: 'Clear & Start Fresh', dismiss: 'Dismiss',
+          quickMarkToday: 'Quick-Mark Today', calendarTitle: 'Pay Cycle Calendar', autoFillRotation: 'Auto-Fill Rotation', clearCycle: 'Clear Cycle',
+          shiftDistribution: 'Shift Distribution', shiftDistSub: 'Breakdown across Shifts A, B, C & Off/Leave',
+          recentRemarks: 'Recent Remarks', recentRemarksSub: 'Latest daily notes in active cycle', noRemarks: 'No remarks logged in this cycle.',
+          totalDuties: 'Total Duties', otHours: 'Overtime Hours', estNetSalary: 'Est. Net Pay', offLeaveDays: 'Off / Leave Days',
+          shiftAName: 'Shift A', shiftBName: 'Shift B', shiftCName: 'Shift C', overtime: 'Overtime',
+          otLedgerTitle: 'Overtime Ledger', otLedgerSub: 'All overtime days logged in active cycle',
+          otDays: 'OT Days', otEarnings: 'OT Earnings', avgOtDay: 'Avg OT / Day', noOtLogs: 'No overtime logged in this cycle.',
+          searchNotesPlaceholder: 'Search date or remark...', all: 'All',
+          salaryBreakdown: 'Salary Breakdown', salaryBreakdownSub: 'Calculated from active cycle attendance',
+          copyWhatsapp: 'Copy WhatsApp Summary', printPdf: 'Print / Save PDF',
+          advanceTracker: 'Advance Cash Tracker', advanceTrackerSub: 'Deducted from net estimated salary',
+          date: 'Date', amountInr: 'Amount (₹)', note: 'Note', addAdvance: '+ Add Advance', noAdvances: 'No cash advances in this cycle.',
+          sixMonthChart: '6-Month Comparison', sixMonthChartSub: 'Duty days vs Overtime hours across cycles',
+          duties: 'Duties', categoryBreakdown: 'Category Breakdown', category: 'Category', days: 'Days', hours: 'Hours', share: 'Share',
+          leaveSummary: 'Leave Quotas & Balance', longestStreak: 'Longest Streak', topShift: 'Frequent Shift', nightShifts: 'Night Shifts (C)', totalWorkedHrs: 'Total Hours',
+          accountProfile: 'Account & Profile', localDevice: 'Local Device', fullName: 'Full Name', employeeId: 'Employee ID',
+          departmentRole: 'Department / Role', companyPlant: 'Company / Plant', avatarColor: 'Avatar Color',
+          switchAccount: 'Switch Account', pinPassword: 'PIN / Password', deleteAccount: 'Delete Account',
+          appearanceLanguage: 'Appearance & Language', savedPerAccount: 'Saved separately for this account',
+          themeMode: 'Theme Mode', light: 'Light', dark: 'Dark', system: 'System', languageLabel: 'Language / भाषा',
+          payCycleSalary: 'Pay Cycle & Salary', payCycleSalarySub: 'Customize cycle dates and payroll rates',
+          cycleStartDay: 'Pay Cycle Start Day (1–28)', salaryMode: 'Salary Mode', monthlyFixed: 'Monthly Fixed', perDayRate: 'Per-Day Rate',
+          baseSalary: 'Monthly Basic / Per-Day Wage (₹)', otHourlyRate: 'OT Hourly Rate (₹/hr)', nightAllowance: 'Night Shift (C) Allowance (₹/shift)',
+          holidayMult: 'Holiday Multiplier', fixedDeductions: 'Fixed Deductions (PF/ESI ₹)',
+          leaveQuotas: 'Leave Quotas', leaveQuotasSub: 'Annual or monthly leave targets',
+          backupTitle: 'Backup & Data', backupSub: 'Export or restore your attendance records',
+          exportAccountJson: 'Export Account JSON', exportAllJson: 'Export All Accounts JSON', exportCsv: 'Export CSV',
+          importJson: 'Import JSON Restore', loadSampleData: 'Load Sample Data', resetAccount: 'Reset Account',
+          enterPinPrompt: 'Enter 4-digit PIN to unlock', unlock: 'Unlock', saveEntry: 'Save Entry', clearEntry: 'Clear Entry', cancel: 'Cancel',
+          editDay: 'Log Attendance', dutyShift: 'Duty Shift', offLeaveLabel: 'Off / Leave', otCardTitle: 'Overtime Hours',
+          nightAllowTitle: 'Night Shift Allowance', holidayDoubleTitle: 'Holiday Double Pay',
+          punchIn: 'PUNCH IN', punchOut: 'PUNCH OUT', dailyNote: 'Daily Note / Remark',
+          baseEarned: 'Base Salary Earned', otPay: 'Overtime Pay', nightPay: 'Night Shift Allowance', holidayPay: 'Holiday Bonus',
+          deductions: 'Fixed Deductions', advances: 'Cash Advances', netInHand: 'Net Estimated In-Hand'
+        },
+        hi: {
+          appSub: 'हाजिरी और सैलरी', logToday: '+ आज दर्ज करें',
+          navDashboard: 'डैशबोर्ड', navOvertime: 'ओवरटाइम', navPayroll: 'सैलरी', navInsights: 'रिपोर्ट', navSettings: 'सेटिंग्स',
+          sampleBannerText: 'डेमो के लिए सैंपल डेटा लोड है।', clearStartFresh: 'साफ़ करें और शुरू करें', dismiss: 'हटाएं',
+          quickMarkToday: 'आज की हाजिरी लगाएं', calendarTitle: 'पे साइकिल कैलेंडर', autoFillRotation: 'रोटेशन ऑटो-फिल', clearCycle: 'महीना साफ़ करें',
+          shiftDistribution: 'शिफ्ट विभाजन', shiftDistSub: 'शिफ्ट A, B, C और छुट्टी का विवरण',
+          recentRemarks: 'हाल की टिप्पणियाँ', recentRemarksSub: 'इस महीने के ताज़ा नोट्स', noRemarks: 'इस महीने कोई टिप्पणी नहीं है।',
+          totalDuties: 'कुल ड्यूटी', otHours: 'ओवरटाइम घंटे', estNetSalary: 'अनुमानित सैलरी', offLeaveDays: 'ऑफ / छुट्टी',
+          shiftAName: 'शिफ्ट A', shiftBName: 'शिफ्ट B', shiftCName: 'शिफ्ट C', overtime: 'ओवरटाइम',
+          otLedgerTitle: 'ओवरटाइम खाता', otLedgerSub: 'इस महीने के सभी ओवरटाइम दिन',
+          otDays: 'OT दिन', otEarnings: 'OT कमाई', avgOtDay: 'औसत OT/दिन', noOtLogs: 'इस महीने कोई ओवरटाइम दर्ज नहीं है।',
+          searchNotesPlaceholder: 'तारीख या नोट खोजें...', all: 'सभी',
+          salaryBreakdown: 'सैलरी का हिसाब', salaryBreakdownSub: 'इस महीने की हाजिरी के आधार पर',
+          copyWhatsapp: 'व्हाट्सएप सारांश कॉपी करें', printPdf: 'प्रिंट / PDF सेव करें',
+          advanceTracker: 'एडवांस कैश ट्रैकर', advanceTrackerSub: 'कुल सैलरी से काटा जाएगा',
+          date: 'तारीख', amountInr: 'राशि (₹)', note: 'नोट', addAdvance: '+ एडवांस जोड़ें', noAdvances: 'इस महीने कोई एडवांस नहीं।',
+          sixMonthChart: '6-महीने की तुलना', sixMonthChartSub: 'ड्यूटी दिन बनाम ओवरटाइम घंटे',
+          duties: 'ड्यूटी', categoryBreakdown: 'श्रेणी विवरण', category: 'श्रेणी', days: 'दिन', hours: 'घंटे', share: 'हिस्सा',
+          leaveSummary: 'छुट्टी का सारांश', longestStreak: 'सबसे लंबी ड्यूटी', topShift: 'प्रमुख शिफ्ट', nightShifts: 'नाइट शिफ्ट (C)', totalWorkedHrs: 'कुल घंटे',
+          accountProfile: 'अकाउंट और प्रोफ़ाइल', localDevice: 'लोकल डिवाइस', fullName: 'पूरा नाम', employeeId: 'कर्मचारी आईडी',
+          departmentRole: 'विभाग / पद', companyPlant: 'कंपनी / प्लांट', avatarColor: 'अवतार रंग',
+          switchAccount: 'अकाउंट बदलें', pinPassword: 'पिन / पासवर्ड', deleteAccount: 'अकाउंट हटाएं',
+          appearanceLanguage: 'थीम और भाषा', savedPerAccount: 'इस अकाउंट के लिए अलग से सेव',
+          themeMode: 'थीम मोड', light: 'लाइट', dark: 'डार्क', system: 'सिस्टम', languageLabel: 'Language / भाषा',
+          payCycleSalary: 'पे साइकिल और सैलरी', payCycleSalarySub: 'महीने की तारीख और रेट तय करें',
+          cycleStartDay: 'साइकिल शुरू तारीख (1–28)', salaryMode: 'सैलरी प्रकार', monthlyFixed: 'मासिक फिक्स', perDayRate: 'प्रति दिन रेट',
+          baseSalary: 'बेसिक सैलरी / दिहाड़ी (₹)', otHourlyRate: 'OT रेट (₹/घंटा)', nightAllowance: 'नाइट शिफ्ट भत्ता (₹)',
+          holidayMult: 'छुट्टी डबल पे गुना', fixedDeductions: 'फिक्स कटौती (PF/ESI ₹)',
+          leaveQuotas: 'छुट्टी कोटा', leaveQuotasSub: 'वार्षिक या मासिक लक्ष्य',
+          backupTitle: 'बैकअप और डेटा', backupSub: 'हाजिरी डेटा एक्सपोर्ट या रिस्टोर करें',
+          exportAccountJson: 'अकाउंट JSON एक्सपोर्ट', exportAllJson: 'सभी अकाउंट JSON', exportCsv: 'CSV एक्सपोर्ट',
+          importJson: 'JSON रिस्टोर करें', loadSampleData: 'सैंपल डेटा लोड करें', resetAccount: 'अकाउंट रीसेट करें',
+          enterPinPrompt: 'अनलॉक करने के लिए 4-अंकों का पिन डालें', unlock: 'अनलॉक करें', saveEntry: 'सेव करें', clearEntry: 'हटाएं', cancel: 'रद्द करें',
+          editDay: 'हाजिरी दर्ज करें', dutyShift: 'ड्यूटी शिफ्ट', offLeaveLabel: 'ऑफ / छुट्टी', otCardTitle: 'ओवरटाइम घंटे',
+          nightAllowTitle: 'नाइट शिफ्ट भत्ता', holidayDoubleTitle: 'होलीडे डबल पे',
+          punchIn: 'पंच इन', punchOut: 'पंच आउट', dailyNote: 'दैनिक नोट / टिप्पणी',
+          baseEarned: 'बेसिक सैलरी', otPay: 'ओवरटाइम कमाई', nightPay: 'नाइट शिफ्ट भत्ता', holidayPay: 'होलीडे बोनस',
+          deductions: 'फिक्स कटौती', advances: 'एडवांस कैश', netInHand: 'कुल अनुमानित इन-हैंड'
+        },
+        hg: {
+          appSub: 'Attendance & Payroll', logToday: '+ Aaj Log Karein',
+          navDashboard: 'Dashboard', navOvertime: 'Overtime', navPayroll: 'Payroll', navInsights: 'Insights', navSettings: 'Settings',
+          sampleBannerText: 'Demo ke liye sample data loaded hai.', clearStartFresh: 'Clear & Fresh Start', dismiss: 'Band Karein',
+          quickMarkToday: 'Aaj Ki Attendance Lagayein', calendarTitle: 'Pay Cycle Calendar', autoFillRotation: 'Auto-Fill Rotation', clearCycle: 'Cycle Clear Karein',
+          shiftDistribution: 'Shift Distribution', shiftDistSub: 'Shifts A, B, C aur Off/Leave ka breakdown',
+          recentRemarks: 'Recent Remarks', recentRemarksSub: 'Active cycle ke latest notes', noRemarks: 'Is cycle mein koi remark nahi hai.',
+          totalDuties: 'Total Duties', otHours: 'Overtime Hours', estNetSalary: 'Est. Net Pay', offLeaveDays: 'Off / Leave Days',
+          shiftAName: 'Shift A', shiftBName: 'Shift B', shiftCName: 'Shift C', overtime: 'Overtime',
+          otLedgerTitle: 'Overtime Ledger', otLedgerSub: 'Active cycle ke sabhi overtime din',
+          otDays: 'OT Days', otEarnings: 'OT Earnings', avgOtDay: 'Avg OT / Day', noOtLogs: 'Is cycle mein koi overtime log nahi hai.',
+          searchNotesPlaceholder: 'Date ya remark search karein...', all: 'All',
+          salaryBreakdown: 'Salary Breakdown', salaryBreakdownSub: 'Active cycle attendance se calculate hua',
+          copyWhatsapp: 'WhatsApp Summary Copy', printPdf: 'Print / PDF Save',
+          advanceTracker: 'Advance Cash Tracker', advanceTrackerSub: 'Net salary se deduct hoga',
+          date: 'Date', amountInr: 'Amount (₹)', note: 'Note', addAdvance: '+ Advance Add Karein', noAdvances: 'Is cycle mein koi advance nahi.',
+          sixMonthChart: '6-Month Comparison', sixMonthChartSub: 'Duty days vs Overtime hours',
+          duties: 'Duties', categoryBreakdown: 'Category Breakdown', category: 'Category', days: 'Days', hours: 'Hours', share: 'Share',
+          leaveSummary: 'Leave Quotas & Balance', longestStreak: 'Longest Streak', topShift: 'Frequent Shift', nightShifts: 'Night Shifts (C)', totalWorkedHrs: 'Total Hours',
+          accountProfile: 'Account & Profile', localDevice: 'Local Device', fullName: 'Full Name', employeeId: 'Employee ID',
+          departmentRole: 'Department / Role', companyPlant: 'Company / Plant', avatarColor: 'Avatar Color',
+          switchAccount: 'Switch Account', pinPassword: 'PIN / Password', deleteAccount: 'Delete Account',
+          appearanceLanguage: 'Appearance & Language', savedPerAccount: 'Har account ke liye alag save hota hai',
+          themeMode: 'Theme Mode', light: 'Light', dark: 'Dark', system: 'System', languageLabel: 'Language / भाषा',
+          payCycleSalary: 'Pay Cycle & Salary', payCycleSalarySub: 'Cycle date aur payroll rate set karein',
+          cycleStartDay: 'Pay Cycle Start Day (1–28)', salaryMode: 'Salary Mode', monthlyFixed: 'Monthly Fixed', perDayRate: 'Per-Day Rate',
+          baseSalary: 'Monthly Basic / Per-Day Wage (₹)', otHourlyRate: 'OT Hourly Rate (₹/hr)', nightAllowance: 'Night Shift (C) Allowance (₹)',
+          holidayMult: 'Holiday Multiplier', fixedDeductions: 'Fixed Deductions (PF/ESI ₹)',
+          leaveQuotas: 'Leave Quotas', leaveQuotasSub: 'Annual ya monthly leave target',
+          backupTitle: 'Backup & Data', backupSub: 'Records export ya restore karein',
+          exportAccountJson: 'Export Account JSON', exportAllJson: 'Export All Accounts JSON', exportCsv: 'Export CSV',
+          importJson: 'Import JSON Restore', loadSampleData: 'Load Sample Data', resetAccount: 'Reset Account',
+          enterPinPrompt: 'Unlock karne ke liye 4-digit PIN dalein', unlock: 'Unlock', saveEntry: 'Save Entry', clearEntry: 'Clear Entry', cancel: 'Cancel',
+          editDay: 'Log Attendance', dutyShift: 'Duty Shift', offLeaveLabel: 'Off / Leave', otCardTitle: 'Overtime Hours',
+          nightAllowTitle: 'Night Shift Allowance', holidayDoubleTitle: 'Holiday Double Pay',
+          punchIn: 'PUNCH IN', punchOut: 'PUNCH OUT', dailyNote: 'Daily Note / Remark',
+          baseEarned: 'Base Salary Earned', otPay: 'Overtime Pay', nightPay: 'Night Shift Allowance', holidayPay: 'Holiday Bonus',
+          deductions: 'Fixed Deductions', advances: 'Cash Advances', netInHand: 'Net Estimated In-Hand'
+        }
+      };
+
+      let state = null;
+      let activeView = 'dashboard';
+      let cycleAnchor = { year: 2026, month: 11 }; // Dec 2026
+      let otFilter = 'ALL';
+      let otSearch = '';
+      let unlockedAccountIds = new Set();
+
+      const fmtINR = (n) => '₹' + Math.round(n || 0).toLocaleString('en-IN');
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const toKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      const parseKey = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+      const getInitials = (name) => (name || 'U').trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+      const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function createSampleAccount() {
+        return {
+          id: 'acc_rahul',
+          fullName: 'Rahul Verma',
+          username: 'rahul',
+          empId: 'EMP-101',
+          dept: 'Operations',
+          company: 'Apex Precision Unit-2',
+          avatarColor: '#1B7356',
+          pin: '',
+          theme: 'light',
+          lang: 'en',
+          isSample: true,
+          sampleDismissed: false,
+          settings: {
+            cycleStartDay: 1,
+            salaryMode: 'monthly',
+            baseSalary: 18000,
+            otRate: 100,
+            nightAllowance: 150,
+            holidayMult: 2,
+            fixedDeductions: 1800,
+            quotaPL: 12,
+            quotaSL: 7,
+            quotaCL: 7
+          },
+          entries: {
+            // 5 Shift A
+            '2026-12-01': { status: 'A', otHours: 0, note: '' },
+            '2026-12-02': { status: 'A', otHours: 4, note: 'Line changeover support' },
+            '2026-12-03': { status: 'A', otHours: 0, note: '' },
+            '2026-12-04': { status: 'A', otHours: 0, note: '' },
+            '2026-12-16': { status: 'A', otHours: 0, note: '' },
+            // 5 Shift B
+            '2026-12-07': { status: 'B', otHours: 0, note: '' },
+            '2026-12-08': { status: 'B', otHours: 0, note: 'Quality audit duty' },
+            '2026-12-09': { status: 'B', otHours: 4, note: 'Double duty coverage' },
+            '2026-12-10': { status: 'B', otHours: 0, note: '' },
+            '2026-12-11': { status: 'B', otHours: 0, note: '' },
+            // 3 Shift C
+            '2026-12-14': { status: 'C', otHours: 0, nightAllow: true, note: '' },
+            '2026-12-15': { status: 'C', otHours: 4, nightAllow: true, note: 'Urgent dispatch packing' },
+            '2026-12-17': { status: 'C', otHours: 0, nightAllow: true, note: '' },
+            // 4 Off / Leave (WO, PL, CL, HOL)
+            '2026-12-05': { status: 'PL', otHours: 0, note: 'Personal work — paid leave' },
+            '2026-12-06': { status: 'WO', otHours: 0, note: '' },
+            '2026-12-12': { status: 'HOL', otHours: 0, note: 'Festival holiday' },
+            '2026-12-13': { status: 'CL', otHours: 0, note: '' },
+            // Prior months sample for 6-month Insights chart
+            '2026-11-02': { status: 'A', otHours: 4 }, '2026-11-04': { status: 'A', otHours: 0 }, '2026-11-05': { status: 'B', otHours: 0 },
+            '2026-11-06': { status: 'B', otHours: 4 }, '2026-11-09': { status: 'C', otHours: 0, nightAllow: true }, '2026-11-12': { status: 'C', otHours: 4, nightAllow: true },
+            '2026-11-14': { status: 'WO', otHours: 0 }, '2026-11-16': { status: 'A', otHours: 0 }, '2026-11-18': { status: 'B', otHours: 0 },
+            '2026-10-03': { status: 'A', otHours: 0 }, '2026-10-05': { status: 'B', otHours: 4 }, '2026-10-07': { status: 'C', otHours: 0, nightAllow: true },
+            '2026-10-10': { status: 'A', otHours: 4 }, '2026-10-12': { status: 'B', otHours: 0 }, '2026-10-15': { status: 'WO', otHours: 0 },
+            '2026-09-02': { status: 'A', otHours: 0 }, '2026-09-06': { status: 'B', otHours: 0 }, '2026-09-09': { status: 'C', otHours: 4, nightAllow: true },
+            '2026-09-14': { status: 'A', otHours: 0 }, '2026-09-19': { status: 'B', otHours: 0 },
+            '2026-08-04': { status: 'A', otHours: 4 }, '2026-08-08': { status: 'B', otHours: 0 }, '2026-08-12': { status: 'C', otHours: 0, nightAllow: true },
+            '2026-07-05': { status: 'A', otHours: 0 }, '2026-07-10': { status: 'B', otHours: 4 }
+          },
+          advances: [
+            { id: 'adv_1', date: '2026-12-10', amount: 1500, note: 'Cash advance' }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.accounts) && parsed.accounts.length > 0) return parsed;
+          }
+        } catch (err) {
+          console.error('loadState error:', err);
+        }
+        const sample = createSampleAccount();
+        return { activeAccountId: sample.id, accounts: [sample] };
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) { console.error(err); }
+      }
+
+      function getActiveAccount() {
+        return state.accounts.find(a => a.id === state.activeAccountId) || state.accounts[0];
+      }
+
+      function t(key) {
+        const lang = getActiveAccount().lang || 'en';
+        return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastEl');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.add('hidden'), 2200);
+      }
+
+      function applyTheme(acc) {
+        const mode = acc.theme || 'light';
+        let effective = mode;
+        if (mode === 'system') {
+          effective = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', effective);
+        document.documentElement.setAttribute('lang', acc.lang === 'hi' ? 'hi' : 'en');
+      }
+
+      function getCycleRange(year, month, startDay = 1) {
+        const sd = Math.max(1, Math.min(28, Number(startDay) || 1));
+        const start = sd === 1 ? new Date(year, month, 1) : new Date(year, month - 1, sd);
+        const end = sd === 1 ? new Date(year, month + 1, 0) : new Date(year, month, sd - 1);
+        const dates = [];
+        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) dates.push(new Date(d));
+        return {
+          start, end, dates, totalDays: dates.length,
+          shortLabel: `${MONTH_NAMES[month]} ${year}`,
+          rangeLabel: `${start.getDate()} ${MONTH_NAMES[start.getMonth()]} – ${end.getDate()} ${MONTH_NAMES[end.getMonth()]} ${end.getFullYear()}`
+        };
+      }
+
+      function computeCycleStats(acc, year, month) {
+        const range = getCycleRange(year, month, acc.settings.cycleStartDay);
+        const counts = { A: 0, B: 0, C: 0, WO: 0, PL: 0, SL: 0, CL: 0, LWP: 0, HOL: 0 };
+        let otHours = 0, otDays = 0, nightAllowCount = 0, holBonusDays = 0;
+        const otEntries = [];
+
+        range.dates.forEach(d => {
+          const k = toKey(d);
+          const e = acc.entries[k];
+          if (!e) return;
+          if (counts[e.status] !== undefined) counts[e.status]++;
+          if (e.otHours > 0) {
+            otHours += Number(e.otHours);
+            otDays++;
+            otEntries.push({ key: k, date: d, ...e });
+          }
+          if (e.status === 'C' && e.nightAllow !== false) nightAllowCount++;
+          if (e.holidayDouble) holBonusDays++;
+        });
+
+        const dutyDays = counts.A + counts.B + counts.C;
+        const offTotal = LEAVE_CODES.reduce((sum, code) => sum + counts[code], 0);
+        const s = acc.settings;
+        const paidLeaveDays = counts.PL + counts.SL + counts.CL + counts.HOL + counts.WO;
+        const perDay = s.salaryMode === 'daily' ? Number(s.baseSalary) : Number(s.baseSalary) / Math.max(1, range.totalDays);
+        const baseEarned = s.salaryMode === 'daily' ? dutyDays * perDay : (dutyDays + paidLeaveDays) * perDay;
+        const otPay = otHours * Number(s.otRate);
+        const nightPay = nightAllowCount * Number(s.nightAllowance);
+        const holidayPay = holBonusDays * perDay * Math.max(0, Number(s.holidayMult) - 1);
+        const gross = baseEarned + otPay + nightPay + holidayPay;
+        const deductions = Number(s.fixedDeductions) || 0;
+        const advancesInCycle = (acc.advances || []).filter(adv => {
+          const ad = parseKey(adv.date);
+          return ad >= range.start && ad <= range.end;
+        });
+        const advanceTotal = advancesInCycle.reduce((sum, a) => sum + Number(a.amount || 0), 0);
+        const netSalary = gross - deductions - advanceTotal;
+
+        return { range, counts, dutyDays, offTotal, otHours, otDays, otEntries, nightAllowCount, holBonusDays, baseEarned, otPay, nightPay, holidayPay, gross, deductions, advancesInCycle, advanceTotal, netSalary };
+      }
+
+      function applyI18n() {
+        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
+      }
+
+      function renderNavigation() {
+        document.getElementById('desktopNav').innerHTML = NAV_ITEMS.map(it =>
+          `<button class="side-nav-btn ${activeView === it.id ? 'active' : ''}" data-view="${it.id}">${it.icon}<span>${t(it.key)}</span></button>`
+        ).join('');
+        document.getElementById('mobileNav').innerHTML = NAV_ITEMS.map(it =>
+          `<button class="bnav-btn ${activeView === it.id ? 'active' : ''}" data-view="${it.id}">${it.icon}<span>${t(it.key)}</span></button>`
+        ).join('');
+        document.querySelectorAll('[data-view]').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+        });
+      }
+
+      function switchView(viewId) {
+        activeView = viewId;
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(`view-${viewId}`).classList.add('active');
+        renderNavigation();
+        renderActiveView();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function renderHeader() {
+        const acc = getActiveAccount();
+        const initials = getInitials(acc.fullName);
+        ['headerAvatarBtn', 'sidebarAvatar'].forEach(id => {
+          const el = document.getElementById(id);
+          el.textContent = initials;
+          el.style.background = acc.avatarColor || '#1B7356';
+        });
+        document.getElementById('sidebarName').textContent = acc.fullName;
+        document.getElementById('sidebarHandle').textContent = '@' + acc.username;
+        document.getElementById('topbarAccountLabel').textContent = acc.fullName;
+        document.getElementById('cycleNavLabel').textContent = `${MONTH_NAMES[cycleAnchor.month]} ${cycleAnchor.year}`;
+      }
+
+      function renderDashboard() {
+        const acc = getActiveAccount();
+        const st = computeCycleStats(acc, cycleAnchor.year, cycleAnchor.month);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        document.getElementById('sampleBanner').classList.toggle('hidden', !(acc.isSample && !acc.sampleDismissed));
+
+        // Quick-Mark Today
+        const today = new Date();
+        const todayKey = toKey(today);
+        const te = acc.entries[todayKey] || {};
+        document.getElementById('quickTodayDate').textContent = `${WEEKDAYS[today.getDay()]}, ${today.getDate()} ${MONTH_NAMES[today.getMonth()]} ${today.getFullYear()}`;
+        document.getElementById('quickTodayPills').innerHTML = `
+          <button class="quick-pill ${te.status === 'A' ? 'active-A' : ''}" data-qstatus="A">A</button>
+          <button class="quick-pill ${te.status === 'B' ? 'active-B' : ''}" data-qstatus="B">B</button>
+          <button class="quick-pill ${te.status === 'C' ? 'active-C' : ''}" data-qstatus="C">C</button>
+          <button class="quick-pill ${te.status === 'WO' ? 'active-WO' : ''}" data-qstatus="WO">Off</button>
+          <button class="quick-pill ${te.otHours > 0 ? 'active-OT' : ''}" id="quickOtToggle">★ +4h OT</button>
+        `;
+        document.querySelectorAll('[data-qstatus]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = btn.getAttribute('data-qstatus');
+            const cur = acc.entries[todayKey] || { otHours: 0, note: '' };
+            acc.entries[todayKey] = { ...cur, status: s, nightAllow: s === 'C' };
+            saveState(); renderAll(); showToast(`Today marked as ${s}`);
+          });
+        });
+        document.getElementById('quickOtToggle').addEventListener('click', () => {
+          const cur = acc.entries[todayKey] || { status: 'A', otHours: 0, note: '' };
+          cur.otHours = cur.otHours > 0 ? 0 : 4;
+          acc.entries[todayKey] = cur;
+          saveState(); renderAll(); showToast(cur.otHours > 0 ? 'Added +4h OT ★' : 'Overtime removed');
+        });
+
+        // 4 KPI Cards with tinted icon badges
+        document.getElementById('dashboardKpis').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${t('totalDuties')}</span>
+              <span class="kpi-icon-box" style="background:var(--shift-a-soft);color:var(--shift-a);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+            </div>
+            <div class="kpi-val tabular">${st.dutyDays}</div>
+            <div class="kpi-sub">A:${st.counts.A} · B:${st.counts.B} · C:${st.counts.C}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${t('otHours')}</span>
+              <span class="kpi-icon-box" style="background:var(--ot-warm-bg);color:var(--ot-gold);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2l2.92 5.92 6.53.95-4.73 4.61 1.12 6.51L12 17.12 6.16 20.19l1.12-6.51-4.73-4.61 6.53-.95L12 2.2z"/></svg>
+              </span>
+            </div>
+            <div class="kpi-val tabular">${st.otHours}h</div>
+            <div class="kpi-sub">${st.otDays} ${t('otDays')}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${t('offLeaveDays')}</span>
+              <span class="kpi-icon-box" style="background:var(--wo-bg);color:var(--wo-dot);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+            </div>
+            <div class="kpi-val tabular">${st.offTotal}</div>
+            <div class="kpi-sub">WO:${st.counts.WO} · PL:${st.counts.PL} · CL:${st.counts.CL} · HOL:${st.counts.HOL}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${t('estNetSalary')}</span>
+              <span class="kpi-icon-box" style="background:var(--shift-c-soft);color:var(--shift-c);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+            </div>
+            <div class="kpi-val tabular">${fmtINR(st.netSalary)}</div>
+            <div class="kpi-sub">${st.range.shortLabel}</div>
+          </div>
+        `;
+
+        // Calendar
+        document.getElementById('calendarRangeSub').textContent = st.range.rangeLabel;
+        document.getElementById('calWeekdays').innerHTML = WEEKDAYS.map(w => `<div class="cal-weekday">${w}</div>`).join('');
+        const firstDayOffset = st.range.start.getDay();
+        let cells = '';
+        for (let i = 0; i < firstDayOffset; i++) cells += `<div class="cal-cell empty"></div>`;
+        st.range.dates.forEach(d => {
+          const k = toKey(d);
+          const e = acc.entries[k];
+          const isToday = k === todayKey;
+          const isShift = e && (e.status === 'A' || e.status === 'B' || e.status === 'C');
+          const starColor = isShift ? '#FBBF24' : (isDark ? '#FBBF24' : '#D97706');
+          cells += `
+            <div class="cal-cell ${e ? 'st-' + e.status : ''} ${isToday ? 'today' : ''}" data-date="${k}">
+              <span class="cal-date tabular">${d.getDate()}</span>
+              ${e && e.otHours > 0 ? STAR_SVG(starColor) : ''}
+              ${e ? `<span class="cal-code">${e.status}</span>` : ''}
+            </div>
+          `;
+        });
+        document.getElementById('calGrid').innerHTML = cells;
+        document.querySelectorAll('.cal-cell[data-date]').forEach(cell => {
+          cell.addEventListener('click', () => openDayModal(cell.getAttribute('data-date')));
+        });
+
+        // Legend
+        document.getElementById('calLegend').innerHTML = `
+          <span class="legend-item"><span class="legend-dot" style="background:var(--shift-a);"></span>A (7a–3p)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--shift-b);"></span>B (3p–11p)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--shift-c);"></span>C (11p–7a)</span>
+          ${LEAVE_META.map(l => `<span class="legend-item"><span class="legend-dot" style="background:${l.dot};"></span>${l.code}</span>`).join('')}
+          <span class="legend-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="var(--ot-gold)"><path d="M12 2.2l2.92 5.92 6.53.95-4.73 4.61 1.12 6.51L12 17.12 6.16 20.19l1.12-6.51-4.73-4.61 6.53-.95L12 2.2z"/></svg>${t('overtime')}</span>
+        `;
+
+        // SINGLE Shift Distribution Card (Pure CSS conic-gradient with degree stops)
+        document.getElementById('distCycleBadge').textContent = st.range.shortLabel;
+        const distItems = [
+          { label: t('shiftAName'), count: st.counts.A, color: isDark ? '#22A077' : '#1B7356' },
+          { label: t('shiftBName'), count: st.counts.B, color: isDark ? '#D96F40' : '#C2592B' },
+          { label: t('shiftCName'), count: st.counts.C, color: isDark ? '#8A5EC7' : '#6D44A3' },
+          { label: t('offLeaveDays'), count: st.offTotal, color: isDark ? '#64748B' : '#94A3B8' }
+        ];
+        const distTotal = distItems.reduce((s, it) => s + it.count, 0);
+        let conicBg = 'var(--donut-track)';
+        if (distTotal > 0) {
+          let accDeg = 0;
+          const activeSlices = distItems.filter(it => it.count > 0);
+          const stops = activeSlices.map((it, idx) => {
+            const startDeg = accDeg;
+            const endDeg = idx === activeSlices.length - 1 ? 360 : accDeg + (it.count / distTotal) * 360;
+            accDeg = endDeg;
+            return `${it.color} ${startDeg.toFixed(2)}deg ${endDeg.toFixed(2)}deg`;
+          });
+          conicBg = `conic-gradient(${stops.join(', ')})`;
+        }
+
+        const rowsHtml = distItems.map(it => {
+          const pct = distTotal > 0 ? Math.round((it.count / distTotal) * 100) : 0;
+          return `
+            <div class="dist-row">
+              <div class="dist-row-head">
+                <span class="dist-row-label"><span class="legend-dot" style="background:${it.color};"></span><span>${it.label}</span></span>
+                <span class="dist-row-val tabular">${it.count} (${pct}%)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${it.color};"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('shiftDistributionBody').innerHTML = `
+          <div class="donut-layout">
+            <div class="donut-ring" style="background:${conicBg};" role="img" aria-label="Shift Distribution">
+              <div class="donut-hole">
+                <span class="donut-total tabular">${st.dutyDays}</span>
+                <span class="donut-label">${t('totalDuties')}</span>
+              </div>
+            </div>
+            <div class="dist-rows">${rowsHtml}</div>
+          </div>
+        `;
+
+        // Recent Remarks
+        const remarks = st.range.dates
+          .map(d => ({ key: toKey(d), date: d, entry: acc.entries[toKey(d)] }))
+          .filter(x => x.entry && x.entry.note && x.entry.note.trim())
+          .sort((a, b) => b.key.localeCompare(a.key))
+          .slice(0, 5);
+
+        document.getElementById('recentRemarksList').innerHTML = remarks.length
+          ? remarks.map(r => `
+              <div class="remark-item" data-date="${r.key}">
+                <div style="min-width:0;">
+                  <div class="remark-date">${r.date.getDate()} ${MONTH_NAMES[r.date.getMonth()]} ${r.date.getFullYear()}</div>
+                  <div class="remark-text">${escapeHtml(r.entry.note)}</div>
+                </div>
+                <span class="status-pill pill-${r.entry.status}">${r.entry.status}</span>
+              </div>
+            `).join('')
+          : `<div style="font-size:12.5px;color:var(--text-muted);padding:8px 0;">${t('noRemarks')}</div>`;
+
+        document.querySelectorAll('#recentRemarksList .remark-item[data-date]').forEach(el => {
+          el.addEventListener('click', () => openDayModal(el.getAttribute('data-date')));
+        });
+      }
+
+      function renderOvertime() {
+        const acc = getActiveAccount();
+        const st = computeCycleStats(acc, cycleAnchor.year, cycleAnchor.month);
+        const avgOt = st.otDays ? (st.otHours / st.otDays).toFixed(1) : '0.0';
+
+        document.getElementById('otKpis').innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">${t('otDays')}</div><div class="kpi-val tabular">${st.otDays}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${t('otHours')}</div><div class="kpi-val tabular" style="color:var(--ot-gold);">${st.otHours}h</div></div>
+          <div class="kpi-card"><div class="kpi-label">${t('otEarnings')}</div><div class="kpi-val tabular">${fmtINR(st.otPay)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${t('avgOtDay')}</div><div class="kpi-val tabular">${avgOt}h</div></div>
+        `;
+
+        document.getElementById('otFilterChips').innerHTML = ['ALL', 'A', 'B', 'C'].map(f =>
+          `<button class="chip ${otFilter === f ? 'active' : ''}" data-otfilter="${f}">${f === 'ALL' ? t('all') : 'Shift ' + f}</button>`
+        ).join('');
+        document.querySelectorAll('[data-otfilter]').forEach(btn => {
+          btn.addEventListener('click', () => { otFilter = btn.getAttribute('data-otfilter'); renderOvertime(); });
+        });
+
+        const q = otSearch.trim().toLowerCase();
+        const filtered = st.otEntries
+          .filter(it => otFilter === 'ALL' || it.status === otFilter)
+          .filter(it => !q || it.key.includes(q) || (it.note || '').toLowerCase().includes(q))
+          .sort((a, b) => b.key.localeCompare(a.key));
+
+        document.getElementById('otLedgerList').innerHTML = filtered.length
+          ? filtered.map(it => `
+              <div class="ledger-item">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                  <span class="status-pill pill-${it.status}">${it.status}</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:800;">${it.date.getDate()} ${MONTH_NAMES[it.date.getMonth()]} ${it.date.getFullYear()}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(it.note || '—')}</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="text-align:right;">
+                    <div class="tabular" style="font-size:13px;font-weight:800;color:var(--ot-gold);">★ +${it.otHours}h</div>
+                    <div class="tabular" style="font-size:12px;color:var(--text-secondary);">${fmtINR(it.otHours * acc.settings.otRate)}</div>
+                  </div>
+                  <button class="btn btn-sm" data-edit-ot="${it.key}">Edit</button>
+                </div>
+              </div>
+            `).join('')
+          : `<div style="font-size:12.5px;color:var(--text-muted);padding:12px 0;">${t('noOtLogs')}</div>`;
+
+        document.querySelectorAll('[data-edit-ot]').forEach(btn => {
+          btn.addEventListener('click', () => openDayModal(btn.getAttribute('data-edit-ot')));
+        });
+      }
+
+      function renderPayroll() {
+        const acc = getActiveAccount();
+        const st = computeCycleStats(acc, cycleAnchor.year, cycleAnchor.month);
+
+        document.getElementById('payrollNetHero').textContent = fmtINR(st.netSalary);
+        document.getElementById('payrollHeroSub').textContent = `${acc.fullName} · ${st.range.rangeLabel}`;
+
+        document.getElementById('payrollFormula').innerHTML = `
+          <div class="formula-row"><span>${t('baseEarned')}</span><span class="tabular">+ ${fmtINR(st.baseEarned)}</span></div>
+          <div class="formula-row"><span>${t('otPay')} (${st.otHours}h × ₹${acc.settings.otRate})</span><span class="tabular">+ ${fmtINR(st.otPay)}</span></div>
+          <div class="formula-row"><span>${t('nightPay')} (${st.nightAllowCount} × ₹${acc.settings.nightAllowance})</span><span class="tabular">+ ${fmtINR(st.nightPay)}</span></div>
+          <div class="formula-row"><span>${t('holidayPay')} (${st.holBonusDays})</span><span class="tabular">+ ${fmtINR(st.holidayPay)}</span></div>
+          <div class="formula-row"><span>${t('deductions')}</span><span class="tabular">− ${fmtINR(st.deductions)}</span></div>
+          <div class="formula-row"><span>${t('advances')}</span><span class="tabular">− ${fmtINR(st.advanceTotal)}</span></div>
+          <div class="formula-row"><span>${t('netInHand')}</span><span class="tabular">${fmtINR(st.netSalary)}</span></div>
+        `;
+
+        const advDate = document.getElementById('advDateInput');
+        if (!advDate.value) advDate.value = toKey(new Date());
+
+        document.getElementById('advanceList').innerHTML = st.advancesInCycle.length
+          ? st.advancesInCycle.map(a => `
+              <div class="ledger-item">
+                <div>
+                  <div style="font-size:13px;font-weight:800;">${a.date} · ${fmtINR(a.amount)}</div>
+                  <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(a.note || 'Advance')}</div>
+                </div>
+                <button class="btn btn-sm btn-danger" data-del-adv="${a.id}">Delete</button>
+              </div>
+            `).join('')
+          : `<div style="font-size:12.5px;color:var(--text-muted);padding:8px 0;">${t('noAdvances')}</div>`;
+
+        document.querySelectorAll('[data-del-adv]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            acc.advances = acc.advances.filter(x => x.id !== btn.getAttribute('data-del-adv'));
+            saveState(); renderAll(); showToast('Advance removed');
+          });
+        });
+      }
+
+      function renderInsights() {
+        const acc = getActiveAccount();
+        const st = computeCycleStats(acc, cycleAnchor.year, cycleAnchor.month);
+
+        let maxStreak = 0, curStreak = 0;
+        st.range.dates.forEach(d => {
+          const e = acc.entries[toKey(d)];
+          if (e && ['A', 'B', 'C'].includes(e.status)) { curStreak++; if (curStreak > maxStreak) maxStreak = curStreak; }
+          else curStreak = 0;
+        });
+        const topShift = [['A', st.counts.A], ['B', st.counts.B], ['C', st.counts.C]].sort((a, b) => b[1] - a[1])[0];
+
+        document.getElementById('insightsKpis').innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">${t('longestStreak')}</div><div class="kpi-val tabular">${maxStreak}d</div></div>
+          <div class="kpi-card"><div class="kpi-label">${t('topShift')}</div><div class="kpi-val">${topShift[1] > 0 ? 'Shift ' + topShift[0] : '—'}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${t('nightShifts')}</div><div class="kpi-val tabular">${st.counts.C}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${t('totalWorkedHrs')}</div><div class="kpi-val tabular">${st.dutyDays * 8 + st.otHours}h</div></div>
+        `;
+
+        const months = [];
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(cycleAnchor.year, cycleAnchor.month - i, 1);
+          const ms = computeCycleStats(acc, d.getFullYear(), d.getMonth());
+          months.push({ label: MONTH_NAMES[d.getMonth()], duties: ms.dutyDays, ot: ms.otHours });
+        }
+        const maxVal = Math.max(10, ...months.map(m => Math.max(m.duties, m.ot)));
+        document.getElementById('sixMonthChart').innerHTML = months.map(m => `
+          <div class="bar-col">
+            <div class="bar-pair">
+              <div class="bar-stick" style="height:${Math.max(4, (m.duties / maxVal) * 100)}%;background:var(--shift-a);" title="${m.duties} duties"></div>
+              <div class="bar-stick" style="height:${Math.max(4, (m.ot / maxVal) * 100)}%;background:var(--ot-gold);" title="${m.ot}h OT"></div>
+            </div>
+            <div class="bar-month">${m.label}</div>
+          </div>
+        `).join('');
+
+        const totalAll = st.dutyDays + st.offTotal;
+        const rows = [
+          { code: 'A', label: 'Shift A (7a–3p)', count: st.counts.A, hrs: st.counts.A * 8 },
+          { code: 'B', label: 'Shift B (3p–11p)', count: st.counts.B, hrs: st.counts.B * 8 },
+          { code: 'C', label: 'Shift C (11p–7a)', count: st.counts.C, hrs: st.counts.C * 8 },
+          ...LEAVE_META.map(l => ({ code: l.code, label: l.label, count: st.counts[l.code], hrs: 0 }))
+        ];
+        document.getElementById('insightsCategoryTable').innerHTML = rows.map(r => `
+          <tr>
+            <td><span class="status-pill pill-${r.code}">${r.code}</span> &nbsp;${r.label}</td>
+            <td class="tabular">${r.count}</td>
+            <td class="tabular">${r.hrs}h</td>
+            <td class="tabular">${totalAll ? Math.round((r.count / totalAll) * 100) : 0}%</td>
+          </tr>
+        `).join('');
+
+        const qPL = Number(acc.settings.quotaPL ?? 12);
+        const qSL = Number(acc.settings.quotaSL ?? 7);
+        const qCL = Number(acc.settings.quotaCL ?? 7);
+        document.getElementById('leaveSummaryGrid').innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">PL Used / Quota</div><div class="kpi-val tabular">${st.counts.PL} / ${qPL}</div></div>
+          <div class="kpi-card"><div class="kpi-label">SL Used / Quota</div><div class="kpi-val tabular">${st.counts.SL} / ${qSL}</div></div>
+          <div class="kpi-card"><div class="kpi-label">CL Used / Quota</div><div class="kpi-val tabular">${st.counts.CL} / ${qCL}</div></div>
+          <div class="kpi-card"><div class="kpi-label">WO + HOL + LWP</div><div class="kpi-val tabular">${st.counts.WO + st.counts.HOL + st.counts.LWP}</div></div>
+        `;
+      }
+
+      function renderSettings() {
+        const acc = getActiveAccount();
+        document.getElementById('settingsHandleBadge').textContent = '@' + acc.username;
+        document.getElementById('setFullName').value = acc.fullName;
+        document.getElementById('setEmpId').value = acc.empId || '';
+        document.getElementById('setDept').value = acc.dept || '';
+        document.getElementById('setCompany').value = acc.company || '';
+
+        document.getElementById('avatarSwatchRow').innerHTML = AVATAR_COLORS.map(c =>
+          `<button type="button" class="swatch-btn ${acc.avatarColor === c ? 'active' : ''}" style="background:${c};" data-swatch="${c}" aria-label="${c}"></button>`
+        ).join('');
+        document.querySelectorAll('[data-swatch]').forEach(btn => {
+          btn.addEventListener('click', () => { acc.avatarColor = btn.getAttribute('data-swatch'); saveState(); renderAll(); });
+        });
+
+        document.querySelectorAll('#themeSegmented .seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-theme-val') === (acc.theme || 'light'));
+        });
+        document.querySelectorAll('#langSegmented .seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang-val') === (acc.lang || 'en'));
+        });
+
+        document.getElementById('setCycleStart').value = acc.settings.cycleStartDay;
+        document.getElementById('setSalaryMode').value = acc.settings.salaryMode;
+        document.getElementById('setBaseSalary').value = acc.settings.baseSalary;
+        document.getElementById('setOtRate').value = acc.settings.otRate;
+        document.getElementById('setNightAllow').value = acc.settings.nightAllowance;
+        document.getElementById('setHolidayMult').value = acc.settings.holidayMult;
+        document.getElementById('setDeductions').value = acc.settings.fixedDeductions;
+        document.getElementById('setQuotaPL').value = acc.settings.quotaPL ?? 12;
+        document.getElementById('setQuotaSL').value = acc.settings.quotaSL ?? 7;
+        document.getElementById('setQuotaCL').value = acc.settings.quotaCL ?? 7;
+      }
+
+      function renderActiveView() {
+        if (activeView === 'dashboard') renderDashboard();
+        else if (activeView === 'overtime') renderOvertime();
+        else if (activeView === 'payroll') renderPayroll();
+        else if (activeView === 'insights') renderInsights();
+        else if (activeView === 'settings') renderSettings();
+      }
+
+      function renderAll() {
+        applyTheme(getActiveAccount());
+        applyI18n();
+        renderHeader();
+        renderNavigation();
+        renderActiveView();
+      }
+
+      function closeModal() {
+        document.getElementById('modalRoot').innerHTML = '';
+      }
+
+      /* RESTORED & ELEVATED TACTILE LOG ATTENDANCE BOTTOM SHEET MODAL */
+      function openDayModal(dateKey) {
+        const acc = getActiveAccount();
+        const existing = acc.entries[dateKey] || { status: 'A', otHours: 0, nightAllow: false, holidayDouble: false, punchIn: '', punchOut: '', note: '' };
+        const d = parseKey(dateKey);
+        const otRate = Number(acc.settings.otRate) || 0;
+        const nightRate = Number(acc.settings.nightAllowance) || 0;
+        let selectedStatus = existing.status;
+        let currentOt = Number(existing.otHours) || 0;
+
+        const root = document.getElementById('modalRoot');
+        root.innerHTML = `
+          <div class="modal-backdrop" id="dayBackdrop">
+            <div class="modal-sheet">
+              <div class="sheet-grab"></div>
+              <div class="sheet-header">
+                <div class="sheet-title-wrap">
+                  <h3 class="sheet-title">${t('editDay')}</h3>
+                  <span class="sheet-date-pill">${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()} · ${WEEKDAYS[d.getDay()]}</span>
+                </div>
+                <button type="button" class="sheet-close-btn" id="closeDayModal" aria-label="Close">×</button>
+              </div>
+
+              <div class="sheet-body">
+                <!-- Section 1: Duty Shift 3-Col Rich Cards -->
+                <div>
+                  <span class="section-micro-label">${t('dutyShift')}</span>
+                  <div class="shift-cards-grid">
+                    <button type="button" class="shift-card-btn ${selectedStatus === 'A' ? 'selected-A' : ''}" data-shift="A">
+                      <span class="shift-letter-badge">A</span>
+                      <span class="shift-card-name">Shift A</span>
+                      <span class="shift-card-time">7am–3pm</span>
+                    </button>
+                    <button type="button" class="shift-card-btn ${selectedStatus === 'B' ? 'selected-B' : ''}" data-shift="B">
+                      <span class="shift-letter-badge">B</span>
+                      <span class="shift-card-name">Shift B</span>
+                      <span class="shift-card-time">3pm–11pm</span>
+                    </button>
+                    <button type="button" class="shift-card-btn ${selectedStatus === 'C' ? 'selected-C' : ''}" data-shift="C">
+                      <span class="shift-letter-badge">C</span>
+                      <span class="shift-card-name">Shift C</span>
+                      <span class="shift-card-time">11pm–7am</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Section 2: Off / Leave Compact 3x2 Grid -->
+                <div>
+                  <span class="section-micro-label">${t('offLeaveLabel')}</span>
+                  <div class="leave-cards-grid">
+                    ${LEAVE_META.map(l => `
+                      <button type="button" class="leave-card-btn ${selectedStatus === l.code ? 'selected-' + l.code : ''}" data-leave="${l.code}">
+                        <span class="leave-code-row"><span class="legend-dot" style="width:8px;height:8px;border-radius:50%;background:${l.dot};"></span>${l.code}</span>
+                        <span class="leave-sub">${l.label}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Section 3: Enclosed Overtime Card -->
+                <div class="ot-enclosed-card ${currentOt > 0 ? 'has-ot' : ''}" id="otEnclosedCard">
+                  <div class="ot-head-row">
+                    <span class="ot-title-group">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--ot-gold)"><path d="M12 2.2l2.92 5.92 6.53.95-4.73 4.61 1.12 6.51L12 17.12 6.16 20.19l1.12-6.51-4.73-4.61 6.53-.95L12 2.2z"/></svg>
+                      <span>${t('otCardTitle')}</span>
+                    </span>
+                    <span class="ot-earn-badge tabular ${currentOt > 0 ? '' : 'hidden'}" id="otEarnBadge">+ ${fmtINR(currentOt * otRate)}</span>
+                  </div>
+                  <div class="ot-controls-row">
+                    ${[0, 2, 4, 6, 8].map(h => `<button type="button" class="chip ${currentOt === h ? 'active' : ''}" data-otpreset="${h}">${h === 0 ? 'None' : '+' + h + 'h'}</button>`).join('')}
+                    <div class="ot-custom-wrap">
+                      <input type="number" class="ot-custom-input tabular" id="modalOtInput" min="0" max="16" step="0.5" value="${currentOt}" aria-label="Custom OT hours" />
+                      <span style="font-size:11px;font-weight:700;color:var(--text-muted);">hrs</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section 4: Custom iOS-style Toggle Cards -->
+                <div class="toggle-list">
+                  <label class="toggle-card">
+                    <div>
+                      <div class="toggle-title">${t('nightAllowTitle')}</div>
+                      <div class="toggle-sub">+${fmtINR(nightRate)} / shift</div>
+                    </div>
+                    <span class="ios-switch">
+                      <input type="checkbox" id="modalNightChk" ${existing.nightAllow ? 'checked' : ''} />
+                      <span class="ios-slider"></span>
+                    </span>
+                  </label>
+                  <label class="toggle-card">
+                    <div>
+                      <div class="toggle-title">${t('holidayDoubleTitle')}</div>
+                      <div class="toggle-sub">${acc.settings.holidayMult || 2}× daily rate</div>
+                    </div>
+                    <span class="ios-switch">
+                      <input type="checkbox" id="modalHolChk" ${existing.holidayDouble ? 'checked' : ''} />
+                      <span class="ios-slider"></span>
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Section 5: Compact Side-by-Side Punch In / Out -->
+                <div class="punch-grid">
+                  <div>
+                    <span class="micro-label">${t('punchIn')}</span>
+                    <input type="time" class="input" id="modalPunchIn" value="${existing.punchIn || ''}" style="padding:9px 10px;" />
+                  </div>
+                  <div>
+                    <span class="micro-label">${t('punchOut')}</span>
+                    <input type="time" class="input" id="modalPunchOut" value="${existing.punchOut || ''}" style="padding:9px 10px;" />
+                  </div>
+                </div>
+
+                <!-- Section 6: Daily Note / Remark -->
+                <div class="field">
+                  <label>${t('dailyNote')}</label>
+                  <textarea class="textarea" id="modalNoteInput" rows="2" placeholder="e.g. Urgent dispatch packing">${escapeHtml(existing.note || '')}</textarea>
+                </div>
+              </div>
+
+              <!-- Sticky Footer Bar -->
+              <div class="sheet-footer">
+                <button type="button" class="btn btn-danger btn-sm" id="modalClearBtn">${t('clearEntry')}</button>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-sm" id="modalCancelBtn">${t('cancel')}</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="modalSaveBtn" style="padding:8px 18px;">${t('saveEntry')}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const syncStatusUI = () => {
+          document.querySelectorAll('.shift-card-btn').forEach(b => {
+            const s = b.getAttribute('data-shift');
+            b.className = `shift-card-btn ${s === selectedStatus ? 'selected-' + s : ''}`;
+          });
+          document.querySelectorAll('.leave-card-btn').forEach(b => {
+            const l = b.getAttribute('data-leave');
+            b.className = `leave-card-btn ${l === selectedStatus ? 'selected-' + l : ''}`;
+          });
+        };
+
+        const syncOtUI = (val) => {
+          currentOt = Math.max(0, Number(val) || 0);
+          document.getElementById('modalOtInput').value = currentOt;
+          document.getElementById('otEnclosedCard').classList.toggle('has-ot', currentOt > 0);
+          const badge = document.getElementById('otEarnBadge');
+          badge.classList.toggle('hidden', currentOt <= 0);
+          badge.textContent = `+ ${fmtINR(currentOt * otRate)}`;
+          document.querySelectorAll('[data-otpreset]').forEach(b => {
+            b.classList.toggle('active', Number(b.getAttribute('data-otpreset')) === currentOt);
+          });
+        };
+
+        document.getElementById('dayBackdrop').addEventListener('click', e => { if (e.target.id === 'dayBackdrop') closeModal(); });
+        document.getElementById('closeDayModal').addEventListener('click', closeModal);
+        document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+
+        document.querySelectorAll('[data-shift]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedStatus = btn.getAttribute('data-shift');
+            syncStatusUI();
+            document.getElementById('modalNightChk').checked = selectedStatus === 'C';
+          });
+        });
+
+        document.querySelectorAll('[data-leave]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedStatus = btn.getAttribute('data-leave');
+            syncStatusUI();
+            document.getElementById('modalNightChk').checked = false;
+          });
+        });
+
+        document.querySelectorAll('[data-otpreset]').forEach(btn => {
+          btn.addEventListener('click', () => syncOtUI(btn.getAttribute('data-otpreset')));
+        });
+
+        document.getElementById('modalOtInput').addEventListener('input', e => syncOtUI(e.target.value));
+
+        document.getElementById('modalClearBtn').addEventListener('click', () => {
+          delete acc.entries[dateKey];
+          saveState(); closeModal(); renderAll(); showToast('Entry cleared');
+        });
+
+        document.getElementById('modalSaveBtn').addEventListener('click', () => {
+          acc.entries[dateKey] = {
+            status: selectedStatus,
+            otHours: currentOt,
+            nightAllow: document.getElementById('modalNightChk').checked,
+            holidayDouble: document.getElementById('modalHolChk').checked,
+            punchIn: document.getElementById('modalPunchIn').value,
+            punchOut: document.getElementById('modalPunchOut').value,
+            note: document.getElementById('modalNoteInput').value.trim()
+          };
+          saveState(); closeModal(); renderAll(); showToast('Entry saved');
+        });
+      }
+
+      function openRotationModal() {
+        document.getElementById('modalRoot').innerHTML = `
+          <div class="modal-backdrop" id="rotBackdrop">
+            <div class="modal-sheet">
+              <div class="sheet-grab"></div>
+              <div class="sheet-header">
+                <h3 class="sheet-title">${t('autoFillRotation')}</h3>
+                <button type="button" class="sheet-close-btn" id="closeRotModal">×</button>
+              </div>
+              <div class="sheet-body">
+                <p style="font-size:12.5px;color:var(--text-muted);margin:0;">Fill empty dates in the active pay cycle automatically.</p>
+                <button class="btn btn-primary" data-rot="ABC">Weekly A → B → C (Sun = WO)</button>
+                <button class="btn" data-rot="AAA">All Shift A (Sun = WO)</button>
+                <button class="btn" data-rot="BBB">All Shift B (Sun = WO)</button>
+                <button class="btn" data-rot="CCC">All Shift C (Sun = WO)</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('rotBackdrop').addEventListener('click', e => { if (e.target.id === 'rotBackdrop') closeModal(); });
+        document.getElementById('closeRotModal').addEventListener('click', closeModal);
+        document.querySelectorAll('[data-rot]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-rot');
+            const acc = getActiveAccount();
+            const range = getCycleRange(cycleAnchor.year, cycleAnchor.month, acc.settings.cycleStartDay);
+            const seq = mode === 'ABC' ? ['A', 'B', 'C'] : [mode[0]];
+            range.dates.forEach((d, idx) => {
+              const k = toKey(d);
+              if (acc.entries[k]) return;
+              if (d.getDay() === 0) acc.entries[k] = { status: 'WO', otHours: 0, note: '' };
+              else {
+                const s = seq[Math.floor(idx / 7) % seq.length];
+                acc.entries[k] = { status: s, otHours: 0, nightAllow: s === 'C', note: '' };
+              }
+            });
+            saveState(); closeModal(); renderAll(); showToast('Rotation applied');
+          });
+        });
+      }
+
+      function openAccountSwitcher() {
+        document.getElementById('modalRoot').innerHTML = `
+          <div class="modal-backdrop" id="accBackdrop">
+            <div class="modal-sheet">
+              <div class="sheet-grab"></div>
+              <div class="sheet-header">
+                <h3 class="sheet-title">${t('switchAccount')}</h3>
+                <button type="button" class="sheet-close-btn" id="closeAccModal">×</button>
+              </div>
+              <div class="sheet-body">
+                <div class="ledger-list">
+                  ${state.accounts.map(a => {
+                    const isAct = a.id === state.activeAccountId;
+                    return `
+                      <div class="ledger-item" style="cursor:pointer;${isAct ? 'border-color:var(--text-primary);' : ''}" data-switch-acc="${a.id}">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          <div class="avatar-btn" style="width:36px;height:36px;background:${a.avatarColor || '#1B7356'};">${getInitials(a.fullName)}</div>
+                          <div>
+                            <div style="font-size:13.5px;font-weight:800;">${escapeHtml(a.fullName)} ${a.pin ? '🔒' : ''}</div>
+                            <div style="font-size:11.5px;color:var(--text-muted);">@${escapeHtml(a.username)} · ${Object.keys(a.entries).length} entries</div>
+                          </div>
+                        </div>
+                        ${isAct ? '<span class="cycle-pill">Active</span>' : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                <form id="createAccForm" class="stack" style="gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+                  <div style="font-size:13px;font-weight:800;">+ Create New Account</div>
+                  <div class="form-grid cols-2">
+                    <input type="text" class="input" id="newAccName" placeholder="Full Name" required />
+                    <input type="text" class="input" id="newAccUser" placeholder="Username" required />
+                    <input type="text" class="input" id="newAccEmp" placeholder="Employee ID" />
+                    <input type="password" class="input" id="newAccPin" maxlength="6" placeholder="PIN (Optional)" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('accBackdrop').addEventListener('click', e => { if (e.target.id === 'accBackdrop') closeModal(); });
+        document.getElementById('closeAccModal').addEventListener('click', closeModal);
+        document.querySelectorAll('[data-switch-acc]').forEach(el => {
+          el.addEventListener('click', () => {
+            state.activeAccountId = el.getAttribute('data-switch-acc');
+            saveState(); closeModal();
+            const acc = getActiveAccount();
+            if (acc.pin && !unlockedAccountIds.has(acc.id)) showPinOverlay(acc);
+            renderAll();
+          });
+        });
+        document.getElementById('createAccForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('newAccName').value.trim();
+          const user = document.getElementById('newAccUser').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '') || 'user';
+          const newAcc = {
+            id: 'acc_' + Date.now(), fullName: name, username: user,
+            empId: document.getElementById('newAccEmp').value.trim(),
+            dept: 'Operations', company: '',
+            avatarColor: AVATAR_COLORS[state.accounts.length % AVATAR_COLORS.length],
+            pin: document.getElementById('newAccPin').value.trim(),
+            theme: 'light', lang: 'en', isSample: false, sampleDismissed: true,
+            settings: { cycleStartDay: 1, salaryMode: 'monthly', baseSalary: 18000, otRate: 100, nightAllowance: 150, holidayMult: 2, fixedDeductions: 0, quotaPL: 12, quotaSL: 7, quotaCL: 7 },
+            entries: {}, advances: []
+          };
+          state.accounts.push(newAcc);
+          state.activeAccountId = newAcc.id;
+          unlockedAccountIds.add(newAcc.id);
+          saveState(); closeModal(); renderAll(); showToast('Account created');
+        });
+      }
+
+      function showPinOverlay(acc) {
+        document.getElementById('pinAvatar').textContent = getInitials(acc.fullName);
+        document.getElementById('pinAvatar').style.background = acc.avatarColor || '#1B7356';
+        document.getElementById('pinAccountName').textContent = acc.fullName;
+        document.getElementById('pinUnlockInput').value = '';
+        document.getElementById('pinErrorMsg').textContent = '';
+        document.getElementById('pinOverlay').classList.remove('hidden');
+      }
+
+      function downloadFile(filename, content, type = 'application/json') {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function bindEvents() {
+        ['headerAvatarBtn', 'sidebarAccountBtn', 'mobileSwitchBtn', 'settingsSwitchAccountBtn'].forEach(id => {
+          document.getElementById(id).addEventListener('click', openAccountSwitcher);
+        });
+        document.getElementById('headerLogTodayBtn').addEventListener('click', () => openDayModal(toKey(new Date())));
+
+        document.getElementById('prevCycleBtn').addEventListener('click', () => {
+          cycleAnchor.month--; if (cycleAnchor.month < 0) { cycleAnchor.month = 11; cycleAnchor.year--; } renderAll();
+        });
+        document.getElementById('nextCycleBtn').addEventListener('click', () => {
+          cycleAnchor.month++; if (cycleAnchor.month > 11) { cycleAnchor.month = 0; cycleAnchor.year++; } renderAll();
+        });
+
+        document.getElementById('clearSampleBtn').addEventListener('click', () => {
+          const acc = getActiveAccount();
+          acc.entries = {}; acc.advances = []; acc.isSample = false; acc.sampleDismissed = true;
+          saveState(); renderAll(); showToast('Cleared — start fresh');
+        });
+        document.getElementById('dismissSampleBtn').addEventListener('click', () => {
+          getActiveAccount().sampleDismissed = true; saveState(); renderDashboard();
+        });
+        document.getElementById('openRotationBtn').addEventListener('click', openRotationModal);
+        document.getElementById('clearCycleBtn').addEventListener('click', () => {
+          const acc = getActiveAccount();
+          getCycleRange(cycleAnchor.year, cycleAnchor.month, acc.settings.cycleStartDay).dates.forEach(d => delete acc.entries[toKey(d)]);
+          saveState(); renderAll(); showToast('Cycle cleared');
+        });
+
+        document.getElementById('otSearchInput').addEventListener('input', e => { otSearch = e.target.value; renderOvertime(); });
+
+        document.getElementById('advanceForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const acc = getActiveAccount();
+          const amt = Number(document.getElementById('advAmountInput').value);
+          if (!amt || amt <= 0) return;
+          acc.advances.push({ id: 'adv_' + Date.now(), date: document.getElementById('advDateInput').value, amount: amt, note: document.getElementById('advNoteInput').value.trim() });
+          document.getElementById('advAmountInput').value = '';
+          document.getElementById('advNoteInput').value = '';
+          saveState(); renderAll(); showToast('Advance added');
+        });
+
+        document.getElementById('copyWhatsappBtn').addEventListener('click', () => {
+          const acc = getActiveAccount();
+          const st = computeCycleStats(acc, cycleAnchor.year, cycleAnchor.month);
+          const text = `*ShiftMate — ${acc.fullName} (${st.range.shortLabel})*\nDuties: ${st.dutyDays} (A:${st.counts.A}, B:${st.counts.B}, C:${st.counts.C})\nOT: ${st.otHours}h (${fmtINR(st.otPay)})\nOff/Leave: ${st.offTotal}\nNet Est. Pay: ${fmtINR(st.netSalary)}`;
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          showToast('Copied for WhatsApp');
+        });
+        document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+
+        const bindProf = (id, fn) => document.getElementById(id).addEventListener('input', e => { fn(getActiveAccount(), e.target.value); saveState(); renderHeader(); });
+        bindProf('setFullName', (a, v) => { a.fullName = v || 'User'; });
+        bindProf('setEmpId', (a, v) => { a.empId = v; });
+        bindProf('setDept', (a, v) => { a.dept = v; });
+        bindProf('setCompany', (a, v) => { a.company = v; });
+
+        document.querySelectorAll('#themeSegmented .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => { getActiveAccount().theme = btn.getAttribute('data-theme-val'); saveState(); renderAll(); });
+        });
+        document.querySelectorAll('#langSegmented .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => { getActiveAccount().lang = btn.getAttribute('data-lang-val'); saveState(); renderAll(); });
+        });
+
+        const bindSet = (id, fn, rerender = false) => document.getElementById(id).addEventListener('change', e => { fn(getActiveAccount().settings, e.target.value); saveState(); if (rerender) renderAll(); });
+        bindSet('setCycleStart', (s, v) => { s.cycleStartDay = Math.max(1, Math.min(28, Number(v) || 1)); }, true);
+        bindSet('setSalaryMode', (s, v) => { s.salaryMode = v; }, true);
+        bindSet('setBaseSalary', (s, v) => { s.baseSalary = Math.max(0, Number(v) || 0); });
+        bindSet('setOtRate', (s, v) => { s.otRate = Math.max(0, Number(v) || 0); });
+        bindSet('setNightAllow', (s, v) => { s.nightAllowance = Math.max(0, Number(v) || 0); });
+        bindSet('setHolidayMult', (s, v) => { s.holidayMult = Math.max(1, Number(v) || 1); });
+        bindSet('setDeductions', (s, v) => { s.fixedDeductions = Math.max(0, Number(v) || 0); });
+        bindSet('setQuotaPL', (s, v) => { s.quotaPL = Math.max(0, Number(v) || 0); });
+        bindSet('setQuotaSL', (s, v) => { s.quotaSL = Math.max(0, Number(v) || 0); });
+        bindSet('setQuotaCL', (s, v) => { s.quotaCL = Math.max(0, Number(v) || 0); });
+
+        document.getElementById('settingsPinBtn').addEventListener('click', () => {
+          const acc = getActiveAccount();
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop" id="pinSetBackdrop">
+              <div class="modal-sheet">
+                <div class="sheet-grab"></div>
+                <div class="sheet-header"><h3 class="sheet-title">${t('pinPassword')}</h3><button type="button" class="sheet-close-btn" id="closePinSet">×</button></div>
+                <div class="sheet-body">
+                  <p style="font-size:12.5px;color:var(--text-muted);margin:0;">Set a 4-digit PIN (leave blank to disable).</p>
+                  <input type="password" inputmode="numeric" maxlength="6" class="input" id="newPinVal" value="${acc.pin || ''}" placeholder="4-digit PIN" />
+                  <button class="btn btn-primary" id="savePinBtn" style="width:100%;">Save PIN</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById('pinSetBackdrop').addEventListener('click', e => { if (e.target.id === 'pinSetBackdrop') closeModal(); });
+          document.getElementById('closePinSet').addEventListener('click', closeModal);
+          document.getElementById('savePinBtn').addEventListener('click', () => {
+            acc.pin = document.getElementById('newPinVal').value.trim();
+            if (acc.pin) unlockedAccountIds.add(acc.id);
+            saveState(); closeModal(); showToast(acc.pin ? 'PIN updated' : 'PIN disabled');
+          });
+        });
+
+        document.getElementById('settingsDeleteAccountBtn').addEventListener('click', () => {
+          if (state.accounts.length <= 1) {
+            const blank = {
+              id: 'acc_' + Date.now(), fullName: 'New User', username: 'user', empId: '', dept: '', company: '',
+              avatarColor: '#1B7356', pin: '', theme: 'light', lang: 'en', isSample: false, sampleDismissed: true,
+              settings: { cycleStartDay: 1, salaryMode: 'monthly', baseSalary: 18000, otRate: 100, nightAllowance: 150, holidayMult: 2, fixedDeductions: 0, quotaPL: 12, quotaSL: 7, quotaCL: 7 },
+              entries: {}, advances: []
+            };
+            state = { activeAccountId: blank.id, accounts: [blank] };
+          } else {
+            state.accounts = state.accounts.filter(a => a.id !== state.activeAccountId);
+            state.activeAccountId = state.accounts[0].id;
+          }
+          saveState(); renderAll(); showToast('Account deleted');
+        });
+
+        document.getElementById('exportAccountJsonBtn').addEventListener('click', () => {
+          const acc = getActiveAccount();
+          downloadFile(`shiftmate-${acc.username}.json`, JSON.stringify(acc, null, 2));
+          showToast('Backup exported');
+        });
+        document.getElementById('exportAllJsonBtn').addEventListener('click', () => {
+          downloadFile('shiftmate-all-accounts.json', JSON.stringify(state, null, 2));
+          showToast('All accounts exported');
+        });
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+          const acc = getActiveAccount();
+          const st = computeCycleStats(acc, cycleAnchor.year, cycleAnchor.month);
+          const lines = ['Date,Status,OT Hours,Note'];
+          st.range.dates.forEach(d => {
+            const k = toKey(d), e = acc.entries[k];
+            if (e) lines.push(`${k},${e.status},${e.otHours || 0},"${(e.note || '').replace(/"/g, '""')}"`);
+          });
+          downloadFile(`shiftmate-${acc.username}-${st.range.shortLabel.replace(' ', '-')}.csv`, lines.join('\n'), 'text/csv');
+          showToast('CSV exported');
+        });
+        document.getElementById('importJsonInput').addEventListener('change', e => {
+          const file = e.target.files[0]; if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(reader.result);
+              if (Array.isArray(data.accounts)) state = data;
+              else if (data.id && data.entries) {
+                const idx = state.accounts.findIndex(a => a.id === data.id);
+                if (idx >= 0) state.accounts[idx] = data; else state.accounts.push(data);
+                state.activeAccountId = data.id;
+              }
+              saveState(); renderAll(); showToast('Backup restored');
+            } catch { showToast('Invalid JSON file'); }
+          };
+          reader.readAsText(file);
+        });
+        document.getElementById('loadSampleBtn').addEventListener('click', () => {
+          const sample = createSampleAccount();
+          const idx = state.accounts.findIndex(a => a.id === sample.id);
+          if (idx >= 0) state.accounts[idx] = sample; else state.accounts.push(sample);
+          state.activeAccountId = sample.id;
+          saveState(); renderAll(); showToast('Sample data loaded');
+        });
+        document.getElementById('resetAccountBtn').addEventListener('click', () => {
+          const acc = getActiveAccount();
+          acc.entries = {}; acc.advances = []; acc.isSample = false; acc.sampleDismissed = true;
+          saveState(); renderAll(); showToast('Account reset');
+        });
+
+        document.getElementById('pinUnlockBtn').addEventListener('click', () => {
+          const acc = getActiveAccount();
+          if (document.getElementById('pinUnlockInput').value.trim() === acc.pin) {
+            unlockedAccountIds.add(acc.id);
+            document.getElementById('pinOverlay').classList.add('hidden');
+          } else {
+            document.getElementById('pinErrorMsg').textContent = 'Incorrect PIN';
+          }
+        });
+
+        if (window.matchMedia) {
+          window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (getActiveAccount().theme === 'system') applyTheme(getActiveAccount());
+          });
+        }
+      }
+
+      // Initialize App
+      state = loadState();
+      bindEvents();
+      const initial = getActiveAccount();
+      if (initial.pin && !unlockedAccountIds.has(initial.id)) showPinOverlay(initial);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
