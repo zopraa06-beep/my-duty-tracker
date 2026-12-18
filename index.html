@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -46,6 +45,9 @@
       --shift-c: #6D44A3;
       --shift-c-grad: linear-gradient(135deg, #5A368A 0%, #7950B3 100%);
       --shift-c-soft: #F2ECFA;
+      --shift-g: #1D5B9B;
+      --shift-g-grad: linear-gradient(135deg, #16487D 0%, #256EB8 100%);
+      --shift-g-soft: #E8F1FA;
 
       /* Off / Leave Chart & Semantic Pill Tokens */
       --color-leave-chart: #94A3B8;
@@ -105,6 +107,9 @@
       --shift-c: #8A5EC7;
       --shift-c-grad: linear-gradient(135deg, #6941A1 0%, #9468D1 100%);
       --shift-c-soft: rgba(109, 68, 163, 0.24);
+      --shift-g: #3B82D6;
+      --shift-g-grad: linear-gradient(135deg, #2864AC 0%, #4890E3 100%);
+      --shift-g-soft: rgba(59, 130, 214, 0.22);
 
       --color-leave-chart: #64748B;
       --wo-dot: #94A3B8; --wo-bg: rgba(148, 163, 184, 0.14); --wo-text: #CBD5E1; --wo-border: #3B4759;
@@ -144,692 +149,196 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
 
-    button {
-      cursor: pointer;
-    }
+    .app-shell { display: flex; min-height: 100vh; width: 100%; max-width: 100%; overflow-x: hidden; }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* App Layout Shell */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
-    /* Desktop Sidebar (>= 1024px) */
     .sidebar {
-      display: none;
-      width: 256px;
-      flex-shrink: 0;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 22px 14px;
-      flex-direction: column;
-      gap: 22px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
+      display: none; width: 256px; flex-shrink: 0; background: var(--surface);
+      border-right: 1px solid var(--border); padding: 22px 14px; flex-direction: column;
+      gap: 22px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
     }
+    @media (min-width: 1024px) { .sidebar { display: flex; } }
 
-    @media (min-width: 1024px) {
-      .sidebar {
-        display: flex;
-      }
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 2px 8px;
-    }
-
+    .brand-row { display: flex; align-items: center; gap: 11px; padding: 2px 8px; }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--shift-a-grad);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(27, 115, 86, 0.24);
+      width: 36px; height: 36px; border-radius: 11px; background: var(--shift-a-grad);
+      color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(27, 115, 86, 0.24);
     }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .side-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .side-nav { display: flex; flex-direction: column; gap: 4px; }
     .side-nav-btn {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 13.5px;
-      text-align: left;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 13px;
+      border-radius: 12px; border: none; background: transparent; color: var(--text-secondary);
+      font-weight: 600; font-size: 13.5px; text-align: left; transition: background-color 0.15s ease, color 0.15s ease;
     }
-
-    .side-nav-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text-primary);
-    }
-
-    .side-nav-btn.active {
-      background: var(--nav-active-bg);
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-
-    .side-nav-btn svg {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-    }
+    .side-nav-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+    .side-nav-btn.active { background: var(--nav-active-bg); color: var(--text-primary); font-weight: 700; }
+    .side-nav-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
 
     .side-footer {
-      margin-top: auto;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
+      margin-top: auto; padding: 11px 12px; border-radius: 14px; background: var(--surface-elevated);
+      border: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
+      cursor: pointer; transition: background-color 0.15s ease;
     }
+    .side-footer:hover { background: var(--surface-hover); }
 
-    .side-footer:hover {
-      background: var(--surface-hover);
-    }
-
-    /* Main Column */
     .main-col {
-      flex: 1;
-      min-width: 0;
-      width: 100%;
-      max-width: 100%;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      flex: 1; min-width: 0; width: 100%; max-width: 100%; display: flex;
+      flex-direction: column; padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     }
+    @media (min-width: 1024px) { .main-col { padding-bottom: 28px; } }
 
-    @media (min-width: 1024px) {
-      .main-col {
-        padding-bottom: 28px;
-      }
-    }
-
-    /* Sticky Frosted Top Header Bar (ZERO theme/language toggles!) */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
+      position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
     }
+    [data-theme="dark"] .topbar { background: rgba(22, 27, 34, 0.88); }
+    @media (min-width: 1024px) { .topbar { padding: 12px 28px; } }
 
-    [data-theme="dark"] .topbar {
-      background: rgba(22, 27, 34, 0.88);
-    }
-
-    @media (min-width: 1024px) {
-      .topbar {
-        padding: 12px 28px;
-      }
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .avatar-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid var(--surface);
-      box-shadow: 0 0 0 1.5px var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      color: #FFFFFF;
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1.5px var(--border-strong); display: inline-flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 13px; color: #FFFFFF; flex-shrink: 0;
       transition: transform 0.12s ease;
     }
-
-    .avatar-btn:active {
-      transform: scale(0.95);
-    }
+    .avatar-btn:active { transform: scale(0.95); }
 
     .cycle-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 2px; background: var(--surface-elevated);
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px; flex-shrink: 0;
     }
-
     .cycle-nav-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.14s ease;
+      width: 28px; height: 28px; border-radius: 50%; border: none; background: transparent;
+      color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center;
     }
-
-    .cycle-nav-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text-primary);
-    }
-
-    .cycle-nav-label {
-      font-size: 13px;
-      font-weight: 700;
-      padding: 0 8px;
-      white-space: nowrap;
-      color: var(--text-primary);
-    }
+    .cycle-nav-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+    .cycle-nav-label { font-size: 13px; font-weight: 700; padding: 0 8px; white-space: nowrap; color: var(--text-primary); }
 
     .icon-pill-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.14s ease, color 0.14s ease;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-elevated); color: var(--text-secondary); display: inline-flex;
+      align-items: center; justify-content: center;
     }
+    .icon-pill-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
 
-    .icon-pill-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text-primary);
-    }
-
-    .desktop-only {
-      display: none !important;
-    }
-
+    .desktop-only { display: none !important; }
     @media (min-width: 1024px) {
-      .desktop-only {
-        display: inline-flex !important;
-      }
-      .mobile-only {
-        display: none !important;
-      }
+      .desktop-only { display: inline-flex !important; }
+      .mobile-only { display: none !important; }
     }
 
-    /* Main Content Container */
-    .main-content {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px;
-      min-width: 0;
-    }
+    .main-content { width: 100%; max-width: 1120px; margin: 0 auto; padding: 14px; min-width: 0; }
+    @media (min-width: 768px) { .main-content { padding: 22px 26px 36px; } }
 
-    @media (min-width: 768px) {
-      .main-content {
-        padding: 22px 26px 36px;
-      }
-    }
+    .view-section { display: none; width: 100%; max-width: 100%; min-width: 0; animation: viewFade 0.18s ease; }
+    .view-section.active { display: block; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .view-section {
-      display: none;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      animation: viewFade 0.18s ease;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    @keyframes viewFade {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    /* Elevated Rounded 20px Cards */
+    .stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-sm);
-      padding: 16px;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm); padding: 16px; width: 100%; max-width: 100%; min-width: 0;
     }
+    @media (min-width: 640px) { .card { padding: 20px; } }
 
-    @media (min-width: 640px) {
-      .card {
-        padding: 20px;
-      }
-    }
-
-    .card-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .card-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-      margin: 0;
-    }
-
-    .card-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 2px 0 0;
-    }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; min-width: 0; }
+    .card-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; color: var(--text-primary); margin: 0; }
+    .card-subtitle { font-size: 12px; color: var(--text-muted); margin: 2px 0 0; }
 
     .cycle-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--cycle-pill-bg);
-      color: var(--cycle-pill-text);
-      white-space: nowrap;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; background: var(--cycle-pill-bg); color: var(--cycle-pill-text); white-space: nowrap; flex-shrink: 0;
     }
 
-    /* Sample Banner */
     .sample-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 14px; background: var(--surface);
+      border: 1px dashed var(--border-strong); flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary);
     }
 
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-elevated); color: var(--text-primary); font-size: 12.5px;
+      font-weight: 700; transition: all 0.14s ease; white-space: nowrap;
     }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent-dark); color: var(--accent-dark-text); border-color: var(--accent-dark); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14); }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
 
-    .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent-dark);
-      color: var(--accent-dark-text);
-      border-color: var(--accent-dark);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
-    }
-
-    .btn-primary:hover {
-      opacity: 0.92;
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-    }
-
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
-
-    /* Quick-Mark Today Hero Strip */
-    .quick-today-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .quick-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .quick-today-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .quick-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .quick-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-width: 44px;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: all 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-width: 42px; height: 36px; padding: 0 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface-elevated);
+      color: var(--text-secondary); font-size: 12.5px; font-weight: 700; transition: all 0.14s ease;
     }
-
-    .quick-pill:hover {
-      background: var(--surface-hover);
-    }
-
+    .quick-pill:hover { background: var(--surface-hover); }
     .quick-pill.active-A { background: var(--shift-a-grad); border-color: transparent; color: #FFFFFF; box-shadow: 0 4px 12px rgba(27, 115, 86, 0.25); }
     .quick-pill.active-B { background: var(--shift-b-grad); border-color: transparent; color: #FFFFFF; box-shadow: 0 4px 12px rgba(194, 89, 43, 0.25); }
     .quick-pill.active-C { background: var(--shift-c-grad); border-color: transparent; color: #FFFFFF; box-shadow: 0 4px 12px rgba(109, 68, 163, 0.25); }
+    .quick-pill.active-G { background: var(--shift-g-grad); border-color: transparent; color: #FFFFFF; box-shadow: 0 4px 12px rgba(29, 91, 155, 0.25); }
     .quick-pill.active-WO { background: var(--wo-bg); border-color: var(--wo-border); color: var(--wo-text); }
     .quick-pill.active-OT { background: var(--ot-warm-bg); border-color: var(--ot-warm-border); color: var(--ot-gold); }
 
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      width: 100%;
-    }
-
-    @media (min-width: 768px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-      }
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
     .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 14px;
-      box-shadow: var(--shadow-sm);
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-card);
+      padding: 14px; box-shadow: var(--shadow-sm); min-width: 0; display: flex; flex-direction: column; gap: 8px;
     }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-icon-box { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.1; }
+    .kpi-sub { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
 
-    .kpi-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .kpi-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .kpi-icon-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .kpi-val {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.1;
-    }
-
-    .kpi-sub {
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    /* Pay Cycle Calendar */
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 5px;
-      margin-bottom: 6px;
-    }
-
-    .cal-weekday {
-      text-align: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding: 4px 0;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 5px;
-      width: 100%;
-    }
-
-    @media (min-width: 640px) {
-      .cal-weekdays, .cal-grid {
-        gap: 7px;
-      }
-    }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 6px; }
+    .cal-weekday { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 4px 0; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; width: 100%; }
+    @media (min-width: 640px) { .cal-weekdays, .cal-grid { gap: 7px; } }
 
     .cal-cell {
-      position: relative;
-      aspect-ratio: 1 / 1.05;
-      min-height: 46px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      padding: 5px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-      min-width: 0;
-      overflow: hidden;
+      position: relative; aspect-ratio: 1 / 1.05; min-height: 46px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-elevated); padding: 5px 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: transform 0.1s ease, border-color 0.14s ease; min-width: 0; overflow: hidden;
     }
-
-    @media (min-width: 640px) {
-      .cal-cell {
-        min-height: 64px;
-        padding: 7px 6px;
-        border-radius: 14px;
-      }
-    }
-
-    .cal-cell:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .cal-cell.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .cal-cell.today {
-      box-shadow: 0 0 0 2px var(--text-primary);
-    }
-
-    .cal-date {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      line-height: 1;
-      align-self: flex-start;
-    }
-
-    @media (min-width: 640px) {
-      .cal-date {
-        font-size: 12px;
-      }
-    }
-
-    .cal-code {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      padding: 2px 5px;
-      border-radius: 6px;
-      margin-top: auto;
-    }
-
-    @media (min-width: 640px) {
-      .cal-code {
-        font-size: 11px;
-        padding: 3px 6px;
-      }
-    }
-
-    .cal-star {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 11px;
-      height: 11px;
-      display: block;
-    }
-
-    @media (min-width: 640px) {
-      .cal-star {
-        width: 13px;
-        height: 13px;
-        top: 5px;
-        right: 5px;
-      }
-    }
+    @media (min-width: 640px) { .cal-cell { min-height: 64px; padding: 7px 6px; border-radius: 14px; } }
+    .cal-cell:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+    .cal-cell.today { box-shadow: 0 0 0 2px var(--text-primary); }
+    .cal-date { font-size: 11px; font-weight: 700; color: var(--text-secondary); line-height: 1; align-self: flex-start; }
+    @media (min-width: 640px) { .cal-date { font-size: 12px; } }
+    .cal-code { font-size: 10px; font-weight: 800; letter-spacing: 0.02em; line-height: 1; padding: 2px 5px; border-radius: 6px; margin-top: auto; }
+    @media (min-width: 640px) { .cal-code { font-size: 11px; padding: 3px 6px; } }
+    .cal-star { position: absolute; top: 4px; right: 4px; width: 11px; height: 11px; display: block; }
+    @media (min-width: 640px) { .cal-star { width: 13px; height: 13px; top: 5px; right: 5px; } }
 
     /* Shift Solid Gradient Tiles */
     .cal-cell.st-A { background: var(--shift-a-grad); border-color: transparent; }
     .cal-cell.st-B { background: var(--shift-b-grad); border-color: transparent; }
     .cal-cell.st-C { background: var(--shift-c-grad); border-color: transparent; }
-    .cal-cell.st-A .cal-date, .cal-cell.st-B .cal-date, .cal-cell.st-C .cal-date { color: rgba(255, 255, 255, 0.92); }
-    .cal-cell.st-A .cal-code, .cal-cell.st-B .cal-code, .cal-cell.st-C .cal-code { color: #FFFFFF; background: rgba(255, 255, 255, 0.18); }
+    .cal-cell.st-G { background: var(--shift-g-grad); border-color: transparent; }
+    .cal-cell.st-A .cal-date, .cal-cell.st-B .cal-date, .cal-cell.st-C .cal-date, .cal-cell.st-G .cal-date { color: rgba(255, 255, 255, 0.92); }
+    .cal-cell.st-A .cal-code, .cal-cell.st-B .cal-code, .cal-cell.st-C .cal-code, .cal-cell.st-G .cal-code { color: #FFFFFF; background: rgba(255, 255, 255, 0.18); }
 
-    /* Off / Leave Tinted Tiles */
     .cal-cell.st-WO { background: var(--wo-bg); border-color: var(--wo-border); }
     .cal-cell.st-WO .cal-code { color: var(--wo-text); }
     .cal-cell.st-PL { background: var(--pl-bg); border-color: var(--pl-border); }
@@ -843,204 +352,38 @@
     .cal-cell.st-HOL { background: var(--hol-bg); border-color: var(--hol-border); }
     .cal-cell.st-HOL .cal-code { color: var(--hol-text); }
 
-    /* Calendar Legend */
-    .cal-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
+    .dash-bottom-grid { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; min-width: 0; }
+    @media (min-width: 960px) { .dash-bottom-grid { grid-template-columns: 1.35fr 1fr; } }
 
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      display: inline-block;
-      flex-shrink: 0;
-    }
+    .donut-layout { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; width: 100%; min-width: 0; }
+    .donut-ring { position: relative; width: 156px; height: 156px; aspect-ratio: 1 / 1; border-radius: 50%; flex-shrink: 0; margin: 0 auto; background: var(--donut-track); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .donut-hole { position: absolute; inset: 24px; border-radius: 50%; background: var(--card-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+    .donut-total { font-size: 28px; font-weight: 800; line-height: 1; color: var(--text-primary); }
+    .donut-label { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
 
-    /* Dashboard Bottom 2-Column Grid */
-    .dash-bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      width: 100%;
-      min-width: 0;
-    }
+    .dist-rows { flex: 1; min-width: 180px; width: 100%; display: flex; flex-direction: column; gap: 11px; }
+    .dist-row { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .dist-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+    .dist-row-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-primary); }
+    .dist-row-val { color: var(--text-secondary); font-weight: 700; font-size: 12px; white-space: nowrap; }
+    .progress-track { width: 100%; height: 8px; background: var(--bar-track); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
 
-    @media (min-width: 960px) {
-      .dash-bottom-grid {
-        grid-template-columns: 1.35fr 1fr;
-      }
-    }
+    .remarks-list { display: flex; flex-direction: column; gap: 8px; }
+    .remark-item { padding: 12px 14px; border-radius: 13px; background: var(--surface-elevated); border: 1px solid var(--border); cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .remark-item:hover { background: var(--surface-hover); }
+    .remark-date { font-size: 12.5px; font-weight: 800; color: var(--text-primary); }
+    .remark-text { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
-    /* Pure CSS conic-gradient Donut Chart */
-    .donut-layout {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      width: 100%;
-      min-width: 0;
-    }
-
-    .donut-ring {
-      position: relative;
-      width: 156px;
-      height: 156px;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin: 0 auto;
-      background: var(--donut-track);
-      print-color-adjust: exact;
-      -webkit-print-color-adjust: exact;
-    }
-
-    .donut-hole {
-      position: absolute;
-      inset: 24px;
-      border-radius: 50%;
-      background: var(--card-bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    .donut-total {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--text-primary);
-    }
-
-    .donut-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .dist-rows {
-      flex: 1;
-      min-width: 180px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .dist-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .dist-row-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-    }
-
-    .dist-row-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .dist-row-val {
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bar-track);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 99px;
-      transition: width 0.25s ease;
-    }
-
-    /* Recent Remarks */
-    .remarks-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .remark-item {
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      transition: background-color 0.14s ease;
-    }
-
-    .remark-item:hover {
-      background: var(--surface-hover);
-    }
-
-    .remark-date {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .remark-text {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* Status Pill Badges */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
+    .status-pill { display: inline-flex; align-items: center; justify-content: center; padding: 3px 9px; border-radius: 7px; font-size: 11px; font-weight: 800; flex-shrink: 0; white-space: nowrap; }
     .pill-A { background: var(--shift-a); color: #FFFFFF; }
     .pill-B { background: var(--shift-b); color: #FFFFFF; }
     .pill-C { background: var(--shift-c); color: #FFFFFF; }
+    .pill-G { background: var(--shift-g); color: #FFFFFF; }
     .pill-WO { background: var(--wo-bg); color: var(--wo-text); border: 1px solid var(--wo-border); }
     .pill-PL { background: var(--pl-bg); color: var(--pl-text); border: 1px solid var(--pl-border); }
     .pill-SL { background: var(--sl-bg); color: var(--sl-text); border: 1px solid var(--sl-border); }
@@ -1048,441 +391,79 @@
     .pill-LWP { background: var(--lwp-bg); color: var(--lwp-text); border: 1px solid var(--lwp-border); }
     .pill-HOL { background: var(--hol-bg); color: var(--hol-text); border: 1px solid var(--hol-border); }
 
-    /* Forms & Inputs */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .form-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .input, .select, .textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text-primary); font-size: 13.5px; outline: none; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--text-primary); box-shadow: 0 0 0 3px rgba(24, 33, 47, 0.08); }
+    .textarea { resize: vertical; min-height: 60px; }
 
-    @media (min-width: 640px) {
-      .form-grid.cols-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+    .segmented { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-elevated); border: 1px solid var(--border); }
+    .seg-btn { padding: 9px 10px; border-radius: 9px; border: none; background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 700; }
+    .seg-btn.active { background: var(--accent-dark); color: var(--accent-dark-text); }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-width: 0;
-    }
+    .chips-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-secondary); font-size: 12px; font-weight: 700; }
+    .chip.active { background: var(--accent-dark); color: var(--accent-dark-text); border-color: var(--accent-dark); }
 
-    .field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
+    .ledger-list { display: flex; flex-direction: column; gap: 8px; }
+    .ledger-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-elevated); border: 1px solid var(--border); flex-wrap: wrap; }
 
-    .input, .select, .textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text-primary);
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.14s ease, box-shadow 0.14s ease;
-    }
+    .payroll-hero { background: var(--accent-dark); color: var(--accent-dark-text); border-radius: var(--radius-card); padding: 22px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-md); }
+    .payroll-hero-label { font-size: 12px; opacity: 0.82; font-weight: 600; }
+    .payroll-hero-val { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
 
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--text-primary);
-      box-shadow: 0 0 0 3px rgba(24, 33, 47, 0.08);
-    }
+    .formula-list { display: flex; flex-direction: column; gap: 6px; }
+    .formula-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .formula-row:last-child { border-bottom: none; font-weight: 800; padding-top: 12px; font-size: 14px; }
 
-    .textarea {
-      resize: vertical;
-      min-height: 60px;
-    }
+    .bar-chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: end; height: 170px; padding: 16px 4px 0; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar-pair { display: flex; align-items: flex-end; gap: 4px; height: 126px; width: 100%; justify-content: center; }
+    .bar-stick { width: 13px; max-width: 42%; border-radius: 5px 5px 2px 2px; transition: height 0.25s ease; }
+    .bar-month { font-size: 11px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
 
-    /* Segmented Pill Controls (Settings) */
-    .segmented {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
 
-    .seg-btn {
-      padding: 9px 10px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
+    .swatch-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .swatch-btn { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; box-shadow: 0 0 0 1px var(--border); }
+    .swatch-btn.active { border-color: var(--surface); box-shadow: 0 0 0 2.5px var(--text-primary); transform: scale(1.06); }
 
-    .seg-btn.active {
-      background: var(--accent-dark);
-      color: var(--accent-dark-text);
-    }
-
-    /* Chips */
-    .chips-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      transition: all 0.14s ease;
-    }
-
-    .chip.active {
-      background: var(--accent-dark);
-      color: var(--accent-dark-text);
-      border-color: var(--accent-dark);
-    }
-
-    /* Ledger List */
-    .ledger-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ledger-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    /* Payroll Hero */
-    .payroll-hero {
-      background: var(--accent-dark);
-      color: var(--accent-dark-text);
-      border-radius: var(--radius-card);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .payroll-hero-label {
-      font-size: 12px;
-      opacity: 0.82;
-      font-weight: 600;
-    }
-
-    .payroll-hero-val {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .formula-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .formula-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .formula-row:last-child {
-      border-bottom: none;
-      font-weight: 800;
-      padding-top: 12px;
-      font-size: 14px;
-    }
-
-    /* Insights 6-Month Bar Chart */
-    .bar-chart {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
-      align-items: end;
-      height: 170px;
-      padding: 16px 4px 0;
-    }
-
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .bar-pair {
-      display: flex;
-      align-items: flex-end;
-      gap: 4px;
-      height: 126px;
-      width: 100%;
-      justify-content: center;
-    }
-
-    .bar-stick {
-      width: 13px;
-      max-width: 42%;
-      border-radius: 5px 5px 2px 2px;
-      transition: height 0.25s ease;
-    }
-
-    .bar-month {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    /* Table */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    /* Avatar Color Swatches */
-    .swatch-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .swatch-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 3px solid transparent;
-      box-shadow: 0 0 0 1px var(--border);
-      transition: transform 0.12s ease;
-    }
-
-    .swatch-btn.active {
-      border-color: var(--surface);
-      box-shadow: 0 0 0 2.5px var(--text-primary);
-      transform: scale(1.06);
-    }
-
-    /* Mobile Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     }
+    [data-theme="dark"] .bottom-nav { background: rgba(22, 27, 34, 0.94); }
+    @media (min-width: 1024px) { .bottom-nav { display: none; } }
 
-    [data-theme="dark"] .bottom-nav {
-      background: rgba(22, 27, 34, 0.94);
-    }
+    .bnav-btn { border: none; background: transparent; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px; border-radius: 12px; font-size: 10.5px; font-weight: 700; }
+    .bnav-btn svg { width: 20px; height: 20px; }
+    .bnav-btn.active { color: var(--text-primary); background: var(--nav-active-bg); }
 
-    @media (min-width: 1024px) {
-      .bottom-nav {
-        display: none;
-      }
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 20px; } }
+    .modal-sheet { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px 24px 0 0; box-shadow: var(--shadow-md); display: flex; flex-direction: column; }
+    @media (min-width: 640px) { .modal-sheet { border-radius: 22px; } }
+    .sheet-grab { width: 38px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 10px auto 2px; flex-shrink: 0; }
+    @media (min-width: 640px) { .sheet-grab { display: none; } }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px 10px; border-bottom: 1px solid var(--border); }
+    .sheet-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .sheet-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; margin: 0; }
+    .sheet-date-pill { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface-hover); color: var(--text-secondary); white-space: nowrap; }
+    .sheet-close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--surface-hover); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex-shrink: 0; }
+    .sheet-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .section-micro-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px; display: block; }
 
-    .bnav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 6px 4px;
-      border-radius: 12px;
-      font-size: 10.5px;
-      font-weight: 700;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .bnav-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .bnav-btn.active {
-      color: var(--text-primary);
-      background: var(--nav-active-bg);
-    }
-
-    /* Elevated Bottom Sheet Modal (Log Attendance & Account Switcher) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
-    }
-
-    @media (min-width: 640px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 20px;
-      }
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 480px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 24px 24px 0 0;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-    }
-
-    @media (min-width: 640px) {
-      .modal-sheet {
-        border-radius: 22px;
-      }
-    }
-
-    .sheet-grab {
-      width: 38px;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--border-strong);
-      margin: 10px auto 2px;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 640px) {
-      .sheet-grab {
-        display: none;
-      }
-    }
-
-    .sheet-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 18px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sheet-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .sheet-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      margin: 0;
-    }
-
-    .sheet-date-pill {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--surface-hover);
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .sheet-close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: var(--surface-hover);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .sheet-body {
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .section-micro-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    /* Section 1: Duty Shift 3-Col Rich Cards */
+    /* Section 1: Duty Shift 2x2 Rich Cards (A, B, C, G) */
     .shift-cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -1490,7 +471,7 @@
       border: 1.5px solid var(--border);
       background: var(--surface);
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 10px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1502,93 +483,41 @@
     .shift-card-btn[data-shift="A"] { border-top: 3px solid var(--shift-a); }
     .shift-card-btn[data-shift="B"] { border-top: 3px solid var(--shift-b); }
     .shift-card-btn[data-shift="C"] { border-top: 3px solid var(--shift-c); }
+    .shift-card-btn[data-shift="G"] { border-top: 3px solid var(--shift-g); }
 
-    .shift-letter-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-bottom: 2px;
-    }
-
+    .shift-letter-badge { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #FFFFFF; margin-bottom: 2px; }
     .shift-card-btn[data-shift="A"] .shift-letter-badge { background: var(--shift-a); }
     .shift-card-btn[data-shift="B"] .shift-letter-badge { background: var(--shift-b); }
     .shift-card-btn[data-shift="C"] .shift-letter-badge { background: var(--shift-c); }
+    .shift-card-btn[data-shift="G"] .shift-letter-badge { background: var(--shift-g); }
 
-    .shift-card-name {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .shift-card-time {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
+    .shift-card-name { font-size: 12.5px; font-weight: 800; color: var(--text-primary); }
+    .shift-card-time { font-size: 10.5px; font-weight: 600; color: var(--text-muted); }
 
     .shift-card-btn.selected-A { background: var(--shift-a-grad); border-color: transparent; box-shadow: 0 6px 16px rgba(27, 115, 86, 0.28); }
     .shift-card-btn.selected-B { background: var(--shift-b-grad); border-color: transparent; box-shadow: 0 6px 16px rgba(194, 89, 43, 0.28); }
     .shift-card-btn.selected-C { background: var(--shift-c-grad); border-color: transparent; box-shadow: 0 6px 16px rgba(109, 68, 163, 0.28); }
+    .shift-card-btn.selected-G { background: var(--shift-g-grad); border-color: transparent; box-shadow: 0 6px 16px rgba(29, 91, 155, 0.28); }
 
     .shift-card-btn.selected-A .shift-letter-badge,
     .shift-card-btn.selected-B .shift-letter-badge,
-    .shift-card-btn.selected-C .shift-letter-badge {
-      background: rgba(255, 255, 255, 0.24);
-    }
+    .shift-card-btn.selected-C .shift-letter-badge,
+    .shift-card-btn.selected-G .shift-letter-badge { background: rgba(255, 255, 255, 0.24); }
 
     .shift-card-btn.selected-A .shift-card-name,
     .shift-card-btn.selected-B .shift-card-name,
-    .shift-card-btn.selected-C .shift-card-name { color: #FFFFFF; }
+    .shift-card-btn.selected-C .shift-card-name,
+    .shift-card-btn.selected-G .shift-card-name { color: #FFFFFF; }
 
     .shift-card-btn.selected-A .shift-card-time,
     .shift-card-btn.selected-B .shift-card-time,
-    .shift-card-btn.selected-C .shift-card-time { color: rgba(255, 255, 255, 0.85); }
+    .shift-card-btn.selected-C .shift-card-time,
+    .shift-card-btn.selected-G .shift-card-time { color: rgba(255, 255, 255, 0.85); }
 
-    /* Section 2: Off / Leave Compact 3x2 Grid */
-    .leave-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
-    }
-
-    .leave-card-btn {
-      border: 1.5px solid var(--border);
-      background: var(--surface-elevated);
-      border-radius: 12px;
-      padding: 8px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      text-align: center;
-      transition: all 0.14s ease;
-    }
-
-    .leave-code-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .leave-sub {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
+    .leave-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .leave-card-btn { border: 1.5px solid var(--border); background: var(--surface-elevated); border-radius: 12px; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .leave-code-row { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: var(--text-primary); }
+    .leave-sub { font-size: 10px; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .leave-card-btn.selected-WO { background: var(--wo-bg); border-color: var(--wo-dot); }
     .leave-card-btn.selected-PL { background: var(--pl-bg); border-color: var(--pl-dot); }
     .leave-card-btn.selected-SL { background: var(--sl-bg); border-color: var(--sl-dot); }
@@ -1596,224 +525,37 @@
     .leave-card-btn.selected-LWP { background: var(--lwp-bg); border-color: var(--lwp-dot); }
     .leave-card-btn.selected-HOL { background: var(--hol-bg); border-color: var(--hol-dot); }
 
-    /* Section 3: Enclosed Overtime Card */
-    .ot-enclosed-card {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
+    .ot-enclosed-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
+    .ot-enclosed-card.has-ot { background: var(--ot-warm-bg); border-color: var(--ot-warm-border); }
+    .ot-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .ot-title-group { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--text-primary); }
+    .ot-earn-badge { padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: rgba(217, 119, 6, 0.14); color: var(--ot-gold); }
+    .ot-controls-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ot-custom-wrap { display: inline-flex; align-items: center; gap: 4px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px 2px 8px; margin-left: auto; }
+    .ot-custom-input { width: 42px; border: none; background: transparent; font-size: 12.5px; font-weight: 800; text-align: center; outline: none; padding: 4px 0; }
 
-    .ot-enclosed-card.has-ot {
-      background: var(--ot-warm-bg);
-      border-color: var(--ot-warm-border);
-    }
+    .toggle-list { display: flex; flex-direction: column; gap: 8px; }
+    .toggle-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 13px; border-radius: 13px; background: var(--surface-elevated); border: 1px solid var(--border); cursor: pointer; }
+    .toggle-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
+    .toggle-sub { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+    .ios-switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+    .ios-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .ios-slider { position: absolute; inset: 0; background: var(--border-strong); border-radius: 999px; transition: background-color 0.2s ease; }
+    .ios-slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease; }
+    .ios-switch input:checked + .ios-slider { background: var(--shift-a); }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(18px); }
 
-    .ot-head-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .punch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .micro-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px; display: block; }
 
-    .ot-title-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
+    .sheet-footer { position: sticky; bottom: 0; background: var(--card-bg); border-top: 1px solid var(--border); padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 200; background: var(--accent-dark); color: var(--accent-dark-text); padding: 9px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-md); pointer-events: none; }
 
-    .ot-earn-badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-      background: rgba(217, 119, 6, 0.14);
-      color: var(--ot-gold);
-    }
+    .pin-overlay { position: fixed; inset: 0; z-index: 160; background: var(--bg-canvas); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .pin-card { width: 100%; max-width: 340px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 22px; padding: 26px; text-align: center; box-shadow: var(--shadow-md); }
 
-    .ot-controls-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .ot-custom-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 10px 2px 8px;
-      margin-left: auto;
-    }
-
-    .ot-custom-input {
-      width: 42px;
-      border: none;
-      background: transparent;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-align: center;
-      outline: none;
-      padding: 4px 0;
-    }
-
-    /* Section 4: Custom iOS-style Toggle Switch Cards */
-    .toggle-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .toggle-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 13px;
-      border-radius: 13px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .toggle-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .toggle-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .ios-switch {
-      position: relative;
-      width: 42px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    .ios-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-      position: absolute;
-    }
-
-    .ios-slider {
-      position: absolute;
-      inset: 0;
-      background: var(--border-strong);
-      border-radius: 999px;
-      transition: background-color 0.2s ease;
-    }
-
-    .ios-slider::before {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      left: 3px;
-      top: 3px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s ease;
-    }
-
-    .ios-switch input:checked + .ios-slider {
-      background: var(--shift-a);
-    }
-
-    .ios-switch input:checked + .ios-slider::before {
-      transform: translateX(18px);
-    }
-
-    /* Section 5: Compact 2-Column Punch In / Out */
-    .punch-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .micro-label {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    /* Sticky Modal Footer */
-    .sheet-footer {
-      position: sticky;
-      bottom: 0;
-      background: var(--card-bg);
-      border-top: 1px solid var(--border);
-      padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 200;
-      background: var(--accent-dark);
-      color: var(--accent-dark-text);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      box-shadow: var(--shadow-md);
-      pointer-events: none;
-    }
-
-    /* PIN Lock Overlay */
-    .pin-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 160;
-      background: var(--bg-canvas);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .pin-card {
-      width: 100%;
-      max-width: 340px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      text-align: center;
-      box-shadow: var(--shadow-md);
-    }
-
-    /* Print Paysheet */
     @media print {
-      .sidebar, .topbar, .bottom-nav, .no-print, .sample-banner, .modal-backdrop, .toast, .pin-overlay {
-        display: none !important;
-      }
+      .sidebar, .topbar, .bottom-nav, .no-print, .sample-banner, .modal-backdrop, .toast, .pin-overlay { display: none !important; }
       .main-col { padding-bottom: 0 !important; }
       .main-content { max-width: 100% !important; padding: 0 !important; }
       .view-section { display: none !important; }
@@ -1825,7 +567,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Desktop Sidebar -->
     <aside class="sidebar">
       <div class="brand-row">
         <div class="brand-mark">S</div>
@@ -1834,9 +575,7 @@
           <div class="brand-sub" data-i18n="appSub">Attendance &amp; Payroll</div>
         </div>
       </div>
-
       <nav class="side-nav" id="desktopNav"></nav>
-
       <div class="side-footer" id="sidebarAccountBtn" title="Switch Account">
         <div class="avatar-btn" id="sidebarAvatar" style="width:36px;height:36px;">RV</div>
         <div style="min-width:0;flex:1;">
@@ -1846,9 +585,7 @@
       </div>
     </aside>
 
-    <!-- Main Column -->
     <div class="main-col">
-      <!-- Clean Top Header Bar (Zero theme or language controls!) -->
       <header class="topbar">
         <div class="topbar-left">
           <button class="avatar-btn" id="headerAvatarBtn" aria-label="Switch Account" title="Switch Account">RV</button>
@@ -1862,7 +599,6 @@
             </button>
           </div>
         </div>
-
         <div class="topbar-right">
           <span class="cycle-pill desktop-only" id="topbarAccountLabel">Rahul Verma</span>
           <button class="btn btn-sm btn-primary desktop-only" id="headerLogTodayBtn" data-i18n="logToday">+ Log Today</button>
@@ -1872,9 +608,7 @@
         </div>
       </header>
 
-      <!-- Main Content -->
       <main class="main-content">
-        <!-- 1. DASHBOARD VIEW -->
         <section id="view-dashboard" class="view-section active">
           <div class="stack">
             <div class="sample-banner hidden" id="sampleBanner">
@@ -1885,7 +619,6 @@
               </div>
             </div>
 
-            <!-- Quick-Mark Today Strip -->
             <div class="card">
               <div class="quick-today-card">
                 <div>
@@ -1896,10 +629,8 @@
               </div>
             </div>
 
-            <!-- 4 KPI Cards -->
             <div class="kpi-grid" id="dashboardKpis"></div>
 
-            <!-- Pay Cycle Calendar -->
             <div class="card">
               <div class="card-header">
                 <div>
@@ -1911,19 +642,17 @@
                   <button class="btn btn-sm btn-danger" id="clearCycleBtn" data-i18n="clearCycle">Clear Cycle</button>
                 </div>
               </div>
-
               <div class="cal-weekdays" id="calWeekdays"></div>
               <div class="cal-grid" id="calGrid"></div>
               <div class="cal-legend" id="calLegend"></div>
             </div>
 
-            <!-- Dashboard Bottom 2-Column Grid: SINGLE Shift Distribution Card + Recent Remarks -->
             <div class="dash-bottom-grid">
               <div class="card">
                 <div class="card-header">
                   <div>
                     <h2 class="card-title" data-i18n="shiftDistribution">Shift Distribution</h2>
-                    <p class="card-subtitle" data-i18n="shiftDistSub">Breakdown across Shifts A, B, C &amp; Off/Leave</p>
+                    <p class="card-subtitle" data-i18n="shiftDistSub">Breakdown across Shifts A, B, C, G &amp; Off/Leave</p>
                   </div>
                   <span class="cycle-pill tabular" id="distCycleBadge">Dec 2026</span>
                 </div>
@@ -1943,11 +672,9 @@
           </div>
         </section>
 
-        <!-- 2. OVERTIME VIEW -->
         <section id="view-overtime" class="view-section">
           <div class="stack">
             <div class="kpi-grid" id="otKpis"></div>
-
             <div class="card">
               <div class="card-header">
                 <div>
@@ -1964,7 +691,6 @@
           </div>
         </section>
 
-        <!-- 3. PAYROLL VIEW -->
         <section id="view-payroll" class="view-section">
           <div class="stack">
             <div class="payroll-hero">
@@ -1972,7 +698,6 @@
               <div class="payroll-hero-val tabular" id="payrollNetHero">₹0</div>
               <div id="payrollHeroSub" style="font-size:12px;opacity:0.85;">Dec 2026</div>
             </div>
-
             <div class="card">
               <div class="card-header">
                 <div>
@@ -1986,7 +711,6 @@
               </div>
               <div class="formula-list" id="payrollFormula"></div>
             </div>
-
             <div class="card no-print">
               <div class="card-header">
                 <div>
@@ -1995,32 +719,19 @@
                 </div>
               </div>
               <form id="advanceForm" class="form-grid cols-2" style="margin-bottom:14px;">
-                <div class="field">
-                  <label data-i18n="date">Date</label>
-                  <input type="date" class="input" id="advDateInput" required />
-                </div>
-                <div class="field">
-                  <label data-i18n="amountInr">Amount (₹)</label>
-                  <input type="number" class="input" id="advAmountInput" min="1" step="1" placeholder="1500" required />
-                </div>
-                <div class="field" style="grid-column:1 / -1;">
-                  <label data-i18n="note">Note</label>
-                  <input type="text" class="input" id="advNoteInput" placeholder="Cash advance" />
-                </div>
-                <div style="grid-column:1 / -1;">
-                  <button type="submit" class="btn btn-primary" data-i18n="addAdvance">+ Add Advance</button>
-                </div>
+                <div class="field"><label data-i18n="date">Date</label><input type="date" class="input" id="advDateInput" required /></div>
+                <div class="field"><label data-i18n="amountInr">Amount (₹)</label><input type="number" class="input" id="advAmountInput" min="1" step="1" placeholder="1500" required /></div>
+                <div class="field" style="grid-column:1 / -1;"><label data-i18n="note">Note</label><input type="text" class="input" id="advNoteInput" placeholder="Cash advance" /></div>
+                <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-primary" data-i18n="addAdvance">+ Add Advance</button></div>
               </form>
               <div class="ledger-list" id="advanceList"></div>
             </div>
           </div>
         </section>
 
-        <!-- 4. INSIGHTS VIEW -->
         <section id="view-insights" class="view-section">
           <div class="stack">
             <div class="kpi-grid" id="insightsKpis"></div>
-
             <div class="card">
               <div class="card-header">
                 <div>
@@ -2034,11 +745,8 @@
               </div>
               <div class="bar-chart" id="sixMonthChart"></div>
             </div>
-
             <div class="card">
-              <div class="card-header">
-                <h2 class="card-title" data-i18n="categoryBreakdown">Category Breakdown</h2>
-              </div>
+              <div class="card-header"><h2 class="card-title" data-i18n="categoryBreakdown">Category Breakdown</h2></div>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -2053,20 +761,15 @@
                 </table>
               </div>
             </div>
-
             <div class="card">
-              <div class="card-header">
-                <h2 class="card-title" data-i18n="leaveSummary">Leave Quotas &amp; Balance</h2>
-              </div>
+              <div class="card-header"><h2 class="card-title" data-i18n="leaveSummary">Leave Quotas &amp; Balance</h2></div>
               <div class="kpi-grid" id="leaveSummaryGrid"></div>
             </div>
           </div>
         </section>
 
-        <!-- 5. SETTINGS VIEW -->
         <section id="view-settings" class="view-section">
           <div class="stack">
-            <!-- Account & Profile -->
             <div class="card">
               <div class="card-header">
                 <div>
@@ -2080,10 +783,7 @@
                 <div class="field"><label data-i18n="employeeId">Employee ID</label><input type="text" class="input" id="setEmpId" /></div>
                 <div class="field"><label data-i18n="departmentRole">Department / Role</label><input type="text" class="input" id="setDept" /></div>
                 <div class="field"><label data-i18n="companyPlant">Company / Plant</label><input type="text" class="input" id="setCompany" /></div>
-                <div class="field" style="grid-column:1 / -1;">
-                  <label data-i18n="avatarColor">Avatar Color</label>
-                  <div class="swatch-row" id="avatarSwatchRow"></div>
-                </div>
+                <div class="field" style="grid-column:1 / -1;"><label data-i18n="avatarColor">Avatar Color</label><div class="swatch-row" id="avatarSwatchRow"></div></div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
                 <button class="btn" id="settingsSwitchAccountBtn" data-i18n="switchAccount">Switch Account</button>
@@ -2092,7 +792,6 @@
               </div>
             </div>
 
-            <!-- Appearance & Language (EXCLUSIVELY here in Settings) -->
             <div class="card">
               <div class="card-header">
                 <div>
@@ -2120,7 +819,6 @@
               </div>
             </div>
 
-            <!-- Pay Cycle & Salary Rules -->
             <div class="card">
               <div class="card-header">
                 <div>
@@ -2145,7 +843,6 @@
               </div>
             </div>
 
-            <!-- Leave Quotas -->
             <div class="card">
               <div class="card-header">
                 <div>
@@ -2160,7 +857,6 @@
               </div>
             </div>
 
-            <!-- Backup & Data -->
             <div class="card">
               <div class="card-header">
                 <div>
@@ -2186,16 +882,10 @@
     </div>
   </div>
 
-  <!-- Mobile Fixed Bottom Navigation -->
   <nav class="bottom-nav" id="mobileNav"></nav>
-
-  <!-- Modal Root -->
   <div id="modalRoot"></div>
-
-  <!-- Toast Notification -->
   <div id="toastEl" class="toast hidden"></div>
 
-  <!-- PIN Lock Overlay -->
   <div id="pinOverlay" class="pin-overlay hidden">
     <div class="pin-card">
       <div class="avatar-btn" id="pinAvatar" style="width:54px;height:54px;margin:0 auto 12px;font-size:18px;">RV</div>
@@ -2212,7 +902,8 @@
       'use strict';
 
       const STORAGE_KEY = 'shiftmate_v5_accounts';
-      const AVATAR_COLORS = ['#1B7356', '#C2592B', '#6D44A3', '#0D9488', '#475569', '#8B5A3C'];
+      const DUTY_CODES = ['A', 'B', 'C', 'G'];
+      const AVATAR_COLORS = ['#1B7356', '#C2592B', '#6D44A3', '#1D5B9B', '#0D9488', '#475569'];
       const LEAVE_META = [
         { code: 'WO', label: 'Weekly Off', dot: 'var(--wo-dot)' },
         { code: 'PL', label: 'Paid Leave', dot: 'var(--pl-dot)' },
@@ -2242,10 +933,10 @@
           navDashboard: 'Dashboard', navOvertime: 'Overtime', navPayroll: 'Payroll', navInsights: 'Insights', navSettings: 'Settings',
           sampleBannerText: 'Sample data loaded for demo.', clearStartFresh: 'Clear & Start Fresh', dismiss: 'Dismiss',
           quickMarkToday: 'Quick-Mark Today', calendarTitle: 'Pay Cycle Calendar', autoFillRotation: 'Auto-Fill Rotation', clearCycle: 'Clear Cycle',
-          shiftDistribution: 'Shift Distribution', shiftDistSub: 'Breakdown across Shifts A, B, C & Off/Leave',
+          shiftDistribution: 'Shift Distribution', shiftDistSub: 'Breakdown across Shifts A, B, C, G & Off/Leave',
           recentRemarks: 'Recent Remarks', recentRemarksSub: 'Latest daily notes in active cycle', noRemarks: 'No remarks logged in this cycle.',
           totalDuties: 'Total Duties', otHours: 'Overtime Hours', estNetSalary: 'Est. Net Pay', offLeaveDays: 'Off / Leave Days',
-          shiftAName: 'Shift A', shiftBName: 'Shift B', shiftCName: 'Shift C', overtime: 'Overtime',
+          shiftAName: 'Shift A', shiftBName: 'Shift B', shiftCName: 'Shift C', shiftGName: 'General (G)', overtime: 'Overtime',
           otLedgerTitle: 'Overtime Ledger', otLedgerSub: 'All overtime days logged in active cycle',
           otDays: 'OT Days', otEarnings: 'OT Earnings', avgOtDay: 'Avg OT / Day', noOtLogs: 'No overtime logged in this cycle.',
           searchNotesPlaceholder: 'Search date or remark...', all: 'All',
@@ -2281,10 +972,10 @@
           navDashboard: 'डैशबोर्ड', navOvertime: 'ओवरटाइम', navPayroll: 'सैलरी', navInsights: 'रिपोर्ट', navSettings: 'सेटिंग्स',
           sampleBannerText: 'डेमो के लिए सैंपल डेटा लोड है।', clearStartFresh: 'साफ़ करें और शुरू करें', dismiss: 'हटाएं',
           quickMarkToday: 'आज की हाजिरी लगाएं', calendarTitle: 'पे साइकिल कैलेंडर', autoFillRotation: 'रोटेशन ऑटो-फिल', clearCycle: 'महीना साफ़ करें',
-          shiftDistribution: 'शिफ्ट विभाजन', shiftDistSub: 'शिफ्ट A, B, C और छुट्टी का विवरण',
+          shiftDistribution: 'शिफ्ट विभाजन', shiftDistSub: 'शिफ्ट A, B, C, G और छुट्टी का विवरण',
           recentRemarks: 'हाल की टिप्पणियाँ', recentRemarksSub: 'इस महीने के ताज़ा नोट्स', noRemarks: 'इस महीने कोई टिप्पणी नहीं है।',
           totalDuties: 'कुल ड्यूटी', otHours: 'ओवरटाइम घंटे', estNetSalary: 'अनुमानित सैलरी', offLeaveDays: 'ऑफ / छुट्टी',
-          shiftAName: 'शिफ्ट A', shiftBName: 'शिफ्ट B', shiftCName: 'शिफ्ट C', overtime: 'ओवरटाइम',
+          shiftAName: 'शिफ्ट A', shiftBName: 'शिफ्ट B', shiftCName: 'शिफ्ट C', shiftGName: 'जनरल (G)', overtime: 'ओवरटाइम',
           otLedgerTitle: 'ओवरटाइम खाता', otLedgerSub: 'इस महीने के सभी ओवरटाइम दिन',
           otDays: 'OT दिन', otEarnings: 'OT कमाई', avgOtDay: 'औसत OT/दिन', noOtLogs: 'इस महीने कोई ओवरटाइम दर्ज नहीं है।',
           searchNotesPlaceholder: 'तारीख या नोट खोजें...', all: 'सभी',
@@ -2320,10 +1011,10 @@
           navDashboard: 'Dashboard', navOvertime: 'Overtime', navPayroll: 'Payroll', navInsights: 'Insights', navSettings: 'Settings',
           sampleBannerText: 'Demo ke liye sample data loaded hai.', clearStartFresh: 'Clear & Fresh Start', dismiss: 'Band Karein',
           quickMarkToday: 'Aaj Ki Attendance Lagayein', calendarTitle: 'Pay Cycle Calendar', autoFillRotation: 'Auto-Fill Rotation', clearCycle: 'Cycle Clear Karein',
-          shiftDistribution: 'Shift Distribution', shiftDistSub: 'Shifts A, B, C aur Off/Leave ka breakdown',
+          shiftDistribution: 'Shift Distribution', shiftDistSub: 'Shifts A, B, C, G aur Off/Leave ka breakdown',
           recentRemarks: 'Recent Remarks', recentRemarksSub: 'Active cycle ke latest notes', noRemarks: 'Is cycle mein koi remark nahi hai.',
           totalDuties: 'Total Duties', otHours: 'Overtime Hours', estNetSalary: 'Est. Net Pay', offLeaveDays: 'Off / Leave Days',
-          shiftAName: 'Shift A', shiftBName: 'Shift B', shiftCName: 'Shift C', overtime: 'Overtime',
+          shiftAName: 'Shift A', shiftBName: 'Shift B', shiftCName: 'Shift C', shiftGName: 'General (G)', overtime: 'Overtime',
           otLedgerTitle: 'Overtime Ledger', otLedgerSub: 'Active cycle ke sabhi overtime din',
           otDays: 'OT Days', otEarnings: 'OT Earnings', avgOtDay: 'Avg OT / Day', noOtLogs: 'Is cycle mein koi overtime log nahi hai.',
           searchNotesPlaceholder: 'Date ya remark search karein...', all: 'All',
@@ -2358,7 +1049,7 @@
 
       let state = null;
       let activeView = 'dashboard';
-      let cycleAnchor = { year: 2026, month: 11 }; // Dec 2026
+      let cycleAnchor = { year: 2026, month: 11 };
       let otFilter = 'ALL';
       let otSearch = '';
       let unlockedAccountIds = new Set();
@@ -2397,31 +1088,26 @@
             quotaCL: 7
           },
           entries: {
-            // 5 Shift A
             '2026-12-01': { status: 'A', otHours: 0, note: '' },
             '2026-12-02': { status: 'A', otHours: 4, note: 'Line changeover support' },
             '2026-12-03': { status: 'A', otHours: 0, note: '' },
             '2026-12-04': { status: 'A', otHours: 0, note: '' },
-            '2026-12-16': { status: 'A', otHours: 0, note: '' },
-            // 5 Shift B
+            '2026-12-16': { status: 'G', otHours: 0, note: 'General shift training' },
             '2026-12-07': { status: 'B', otHours: 0, note: '' },
             '2026-12-08': { status: 'B', otHours: 0, note: 'Quality audit duty' },
             '2026-12-09': { status: 'B', otHours: 4, note: 'Double duty coverage' },
             '2026-12-10': { status: 'B', otHours: 0, note: '' },
             '2026-12-11': { status: 'B', otHours: 0, note: '' },
-            // 3 Shift C
             '2026-12-14': { status: 'C', otHours: 0, nightAllow: true, note: '' },
             '2026-12-15': { status: 'C', otHours: 4, nightAllow: true, note: 'Urgent dispatch packing' },
             '2026-12-17': { status: 'C', otHours: 0, nightAllow: true, note: '' },
-            // 4 Off / Leave (WO, PL, CL, HOL)
             '2026-12-05': { status: 'PL', otHours: 0, note: 'Personal work — paid leave' },
             '2026-12-06': { status: 'WO', otHours: 0, note: '' },
             '2026-12-12': { status: 'HOL', otHours: 0, note: 'Festival holiday' },
             '2026-12-13': { status: 'CL', otHours: 0, note: '' },
-            // Prior months sample for 6-month Insights chart
             '2026-11-02': { status: 'A', otHours: 4 }, '2026-11-04': { status: 'A', otHours: 0 }, '2026-11-05': { status: 'B', otHours: 0 },
             '2026-11-06': { status: 'B', otHours: 4 }, '2026-11-09': { status: 'C', otHours: 0, nightAllow: true }, '2026-11-12': { status: 'C', otHours: 4, nightAllow: true },
-            '2026-11-14': { status: 'WO', otHours: 0 }, '2026-11-16': { status: 'A', otHours: 0 }, '2026-11-18': { status: 'B', otHours: 0 },
+            '2026-11-14': { status: 'WO', otHours: 0 }, '2026-11-16': { status: 'G', otHours: 0 }, '2026-11-18': { status: 'B', otHours: 0 },
             '2026-10-03': { status: 'A', otHours: 0 }, '2026-10-05': { status: 'B', otHours: 4 }, '2026-10-07': { status: 'C', otHours: 0, nightAllow: true },
             '2026-10-10': { status: 'A', otHours: 4 }, '2026-10-12': { status: 'B', otHours: 0 }, '2026-10-15': { status: 'WO', otHours: 0 },
             '2026-09-02': { status: 'A', otHours: 0 }, '2026-09-06': { status: 'B', otHours: 0 }, '2026-09-09': { status: 'C', otHours: 4, nightAllow: true },
@@ -2495,7 +1181,7 @@
 
       function computeCycleStats(acc, year, month) {
         const range = getCycleRange(year, month, acc.settings.cycleStartDay);
-        const counts = { A: 0, B: 0, C: 0, WO: 0, PL: 0, SL: 0, CL: 0, LWP: 0, HOL: 0 };
+        const counts = { A: 0, B: 0, C: 0, G: 0, WO: 0, PL: 0, SL: 0, CL: 0, LWP: 0, HOL: 0 };
         let otHours = 0, otDays = 0, nightAllowCount = 0, holBonusDays = 0;
         const otEntries = [];
 
@@ -2513,7 +1199,7 @@
           if (e.holidayDouble) holBonusDays++;
         });
 
-        const dutyDays = counts.A + counts.B + counts.C;
+        const dutyDays = counts.A + counts.B + counts.C + counts.G;
         const offTotal = LEAVE_CODES.reduce((sum, code) => sum + counts[code], 0);
         const s = acc.settings;
         const paidLeaveDays = counts.PL + counts.SL + counts.CL + counts.HOL + counts.WO;
@@ -2581,7 +1267,6 @@
 
         document.getElementById('sampleBanner').classList.toggle('hidden', !(acc.isSample && !acc.sampleDismissed));
 
-        // Quick-Mark Today
         const today = new Date();
         const todayKey = toKey(today);
         const te = acc.entries[todayKey] || {};
@@ -2590,6 +1275,7 @@
           <button class="quick-pill ${te.status === 'A' ? 'active-A' : ''}" data-qstatus="A">A</button>
           <button class="quick-pill ${te.status === 'B' ? 'active-B' : ''}" data-qstatus="B">B</button>
           <button class="quick-pill ${te.status === 'C' ? 'active-C' : ''}" data-qstatus="C">C</button>
+          <button class="quick-pill ${te.status === 'G' ? 'active-G' : ''}" data-qstatus="G">G</button>
           <button class="quick-pill ${te.status === 'WO' ? 'active-WO' : ''}" data-qstatus="WO">Off</button>
           <button class="quick-pill ${te.otHours > 0 ? 'active-OT' : ''}" id="quickOtToggle">★ +4h OT</button>
         `;
@@ -2608,7 +1294,6 @@
           saveState(); renderAll(); showToast(cur.otHours > 0 ? 'Added +4h OT ★' : 'Overtime removed');
         });
 
-        // 4 KPI Cards with tinted icon badges
         document.getElementById('dashboardKpis').innerHTML = `
           <div class="kpi-card">
             <div class="kpi-top">
@@ -2618,7 +1303,7 @@
               </span>
             </div>
             <div class="kpi-val tabular">${st.dutyDays}</div>
-            <div class="kpi-sub">A:${st.counts.A} · B:${st.counts.B} · C:${st.counts.C}</div>
+            <div class="kpi-sub">A:${st.counts.A} · B:${st.counts.B} · C:${st.counts.C} · G:${st.counts.G}</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
@@ -2652,7 +1337,6 @@
           </div>
         `;
 
-        // Calendar
         document.getElementById('calendarRangeSub').textContent = st.range.rangeLabel;
         document.getElementById('calWeekdays').innerHTML = WEEKDAYS.map(w => `<div class="cal-weekday">${w}</div>`).join('');
         const firstDayOffset = st.range.start.getDay();
@@ -2662,7 +1346,7 @@
           const k = toKey(d);
           const e = acc.entries[k];
           const isToday = k === todayKey;
-          const isShift = e && (e.status === 'A' || e.status === 'B' || e.status === 'C');
+          const isShift = e && DUTY_CODES.includes(e.status);
           const starColor = isShift ? '#FBBF24' : (isDark ? '#FBBF24' : '#D97706');
           cells += `
             <div class="cal-cell ${e ? 'st-' + e.status : ''} ${isToday ? 'today' : ''}" data-date="${k}">
@@ -2677,21 +1361,21 @@
           cell.addEventListener('click', () => openDayModal(cell.getAttribute('data-date')));
         });
 
-        // Legend
         document.getElementById('calLegend').innerHTML = `
           <span class="legend-item"><span class="legend-dot" style="background:var(--shift-a);"></span>A (7a–3p)</span>
           <span class="legend-item"><span class="legend-dot" style="background:var(--shift-b);"></span>B (3p–11p)</span>
           <span class="legend-item"><span class="legend-dot" style="background:var(--shift-c);"></span>C (11p–7a)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--shift-g);"></span>G (9a–5:30p)</span>
           ${LEAVE_META.map(l => `<span class="legend-item"><span class="legend-dot" style="background:${l.dot};"></span>${l.code}</span>`).join('')}
           <span class="legend-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="var(--ot-gold)"><path d="M12 2.2l2.92 5.92 6.53.95-4.73 4.61 1.12 6.51L12 17.12 6.16 20.19l1.12-6.51-4.73-4.61 6.53-.95L12 2.2z"/></svg>${t('overtime')}</span>
         `;
 
-        // SINGLE Shift Distribution Card (Pure CSS conic-gradient with degree stops)
         document.getElementById('distCycleBadge').textContent = st.range.shortLabel;
         const distItems = [
           { label: t('shiftAName'), count: st.counts.A, color: isDark ? '#22A077' : '#1B7356' },
           { label: t('shiftBName'), count: st.counts.B, color: isDark ? '#D96F40' : '#C2592B' },
           { label: t('shiftCName'), count: st.counts.C, color: isDark ? '#8A5EC7' : '#6D44A3' },
+          { label: t('shiftGName'), count: st.counts.G, color: isDark ? '#3B82D6' : '#1D5B9B' },
           { label: t('offLeaveDays'), count: st.offTotal, color: isDark ? '#64748B' : '#94A3B8' }
         ];
         const distTotal = distItems.reduce((s, it) => s + it.count, 0);
@@ -2733,7 +1417,6 @@
           </div>
         `;
 
-        // Recent Remarks
         const remarks = st.range.dates
           .map(d => ({ key: toKey(d), date: d, entry: acc.entries[toKey(d)] }))
           .filter(x => x.entry && x.entry.note && x.entry.note.trim())
@@ -2769,8 +1452,8 @@
           <div class="kpi-card"><div class="kpi-label">${t('avgOtDay')}</div><div class="kpi-val tabular">${avgOt}h</div></div>
         `;
 
-        document.getElementById('otFilterChips').innerHTML = ['ALL', 'A', 'B', 'C'].map(f =>
-          `<button class="chip ${otFilter === f ? 'active' : ''}" data-otfilter="${f}">${f === 'ALL' ? t('all') : 'Shift ' + f}</button>`
+        document.getElementById('otFilterChips').innerHTML = ['ALL', ...DUTY_CODES].map(f =>
+          `<button class="chip ${otFilter === f ? 'active' : ''}" data-otfilter="${f}">${f === 'ALL' ? t('all') : (f === 'G' ? 'General (G)' : 'Shift ' + f)}</button>`
         ).join('');
         document.querySelectorAll('[data-otfilter]').forEach(btn => {
           btn.addEventListener('click', () => { otFilter = btn.getAttribute('data-otfilter'); renderOvertime(); });
@@ -2855,16 +1538,17 @@
         let maxStreak = 0, curStreak = 0;
         st.range.dates.forEach(d => {
           const e = acc.entries[toKey(d)];
-          if (e && ['A', 'B', 'C'].includes(e.status)) { curStreak++; if (curStreak > maxStreak) maxStreak = curStreak; }
+          if (e && DUTY_CODES.includes(e.status)) { curStreak++; if (curStreak > maxStreak) maxStreak = curStreak; }
           else curStreak = 0;
         });
-        const topShift = [['A', st.counts.A], ['B', st.counts.B], ['C', st.counts.C]].sort((a, b) => b[1] - a[1])[0];
+        const topShift = [['A', st.counts.A], ['B', st.counts.B], ['C', st.counts.C], ['G', st.counts.G]].sort((a, b) => b[1] - a[1])[0];
+        const totalDutyHrs = (st.counts.A + st.counts.B + st.counts.C) * 8 + st.counts.G * 8.5 + st.otHours;
 
         document.getElementById('insightsKpis').innerHTML = `
           <div class="kpi-card"><div class="kpi-label">${t('longestStreak')}</div><div class="kpi-val tabular">${maxStreak}d</div></div>
-          <div class="kpi-card"><div class="kpi-label">${t('topShift')}</div><div class="kpi-val">${topShift[1] > 0 ? 'Shift ' + topShift[0] : '—'}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${t('topShift')}</div><div class="kpi-val">${topShift[1] > 0 ? (topShift[0] === 'G' ? 'General' : 'Shift ' + topShift[0]) : '—'}</div></div>
           <div class="kpi-card"><div class="kpi-label">${t('nightShifts')}</div><div class="kpi-val tabular">${st.counts.C}</div></div>
-          <div class="kpi-card"><div class="kpi-label">${t('totalWorkedHrs')}</div><div class="kpi-val tabular">${st.dutyDays * 8 + st.otHours}h</div></div>
+          <div class="kpi-card"><div class="kpi-label">${t('totalWorkedHrs')}</div><div class="kpi-val tabular">${totalDutyHrs}h</div></div>
         `;
 
         const months = [];
@@ -2889,6 +1573,7 @@
           { code: 'A', label: 'Shift A (7a–3p)', count: st.counts.A, hrs: st.counts.A * 8 },
           { code: 'B', label: 'Shift B (3p–11p)', count: st.counts.B, hrs: st.counts.B * 8 },
           { code: 'C', label: 'Shift C (11p–7a)', count: st.counts.C, hrs: st.counts.C * 8 },
+          { code: 'G', label: 'General Shift (9a–5:30p)', count: st.counts.G, hrs: st.counts.G * 8.5 },
           ...LEAVE_META.map(l => ({ code: l.code, label: l.label, count: st.counts[l.code], hrs: 0 }))
         ];
         document.getElementById('insightsCategoryTable').innerHTML = rows.map(r => `
@@ -2965,7 +1650,6 @@
         document.getElementById('modalRoot').innerHTML = '';
       }
 
-      /* RESTORED & ELEVATED TACTILE LOG ATTENDANCE BOTTOM SHEET MODAL */
       function openDayModal(dateKey) {
         const acc = getActiveAccount();
         const existing = acc.entries[dateKey] || { status: 'A', otHours: 0, nightAllow: false, holidayDouble: false, punchIn: '', punchOut: '', note: '' };
@@ -2989,7 +1673,6 @@
               </div>
 
               <div class="sheet-body">
-                <!-- Section 1: Duty Shift 3-Col Rich Cards -->
                 <div>
                   <span class="section-micro-label">${t('dutyShift')}</span>
                   <div class="shift-cards-grid">
@@ -3008,10 +1691,14 @@
                       <span class="shift-card-name">Shift C</span>
                       <span class="shift-card-time">11pm–7am</span>
                     </button>
+                    <button type="button" class="shift-card-btn ${selectedStatus === 'G' ? 'selected-G' : ''}" data-shift="G">
+                      <span class="shift-letter-badge">G</span>
+                      <span class="shift-card-name">General</span>
+                      <span class="shift-card-time">9am–5:30pm</span>
+                    </button>
                   </div>
                 </div>
 
-                <!-- Section 2: Off / Leave Compact 3x2 Grid -->
                 <div>
                   <span class="section-micro-label">${t('offLeaveLabel')}</span>
                   <div class="leave-cards-grid">
@@ -3024,7 +1711,6 @@
                   </div>
                 </div>
 
-                <!-- Section 3: Enclosed Overtime Card -->
                 <div class="ot-enclosed-card ${currentOt > 0 ? 'has-ot' : ''}" id="otEnclosedCard">
                   <div class="ot-head-row">
                     <span class="ot-title-group">
@@ -3042,7 +1728,6 @@
                   </div>
                 </div>
 
-                <!-- Section 4: Custom iOS-style Toggle Cards -->
                 <div class="toggle-list">
                   <label class="toggle-card">
                     <div>
@@ -3066,7 +1751,6 @@
                   </label>
                 </div>
 
-                <!-- Section 5: Compact Side-by-Side Punch In / Out -->
                 <div class="punch-grid">
                   <div>
                     <span class="micro-label">${t('punchIn')}</span>
@@ -3078,14 +1762,12 @@
                   </div>
                 </div>
 
-                <!-- Section 6: Daily Note / Remark -->
                 <div class="field">
                   <label>${t('dailyNote')}</label>
                   <textarea class="textarea" id="modalNoteInput" rows="2" placeholder="e.g. Urgent dispatch packing">${escapeHtml(existing.note || '')}</textarea>
                 </div>
               </div>
 
-              <!-- Sticky Footer Bar -->
               <div class="sheet-footer">
                 <button type="button" class="btn btn-danger btn-sm" id="modalClearBtn">${t('clearEntry')}</button>
                 <div style="display:flex;gap:8px;">
@@ -3180,6 +1862,7 @@
                 <button class="btn" data-rot="AAA">All Shift A (Sun = WO)</button>
                 <button class="btn" data-rot="BBB">All Shift B (Sun = WO)</button>
                 <button class="btn" data-rot="CCC">All Shift C (Sun = WO)</button>
+                <button class="btn" data-rot="GGG">All General Shift G (Sun = WO)</button>
               </div>
             </div>
           </div>
@@ -3340,7 +2023,7 @@
         document.getElementById('copyWhatsappBtn').addEventListener('click', () => {
           const acc = getActiveAccount();
           const st = computeCycleStats(acc, cycleAnchor.year, cycleAnchor.month);
-          const text = `*ShiftMate — ${acc.fullName} (${st.range.shortLabel})*\nDuties: ${st.dutyDays} (A:${st.counts.A}, B:${st.counts.B}, C:${st.counts.C})\nOT: ${st.otHours}h (${fmtINR(st.otPay)})\nOff/Leave: ${st.offTotal}\nNet Est. Pay: ${fmtINR(st.netSalary)}`;
+          const text = `*ShiftMate — ${acc.fullName} (${st.range.shortLabel})*\nDuties: ${st.dutyDays} (A:${st.counts.A}, B:${st.counts.B}, C:${st.counts.C}, G:${st.counts.G})\nOT: ${st.otHours}h (${fmtINR(st.otPay)})\nOff/Leave: ${st.offTotal}\nNet Est. Pay: ${fmtINR(st.netSalary)}`;
           const ta = document.createElement('textarea');
           ta.value = text; document.body.appendChild(ta); ta.select();
           document.execCommand('copy'); document.body.removeChild(ta);
@@ -3480,7 +2163,6 @@
         }
       }
 
-      // Initialize App
       state = loadState();
       bindEvents();
       const initial = getActiveAccount();
